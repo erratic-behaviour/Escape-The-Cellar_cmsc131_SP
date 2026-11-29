@@ -1,0 +1,58 @@
+=== ESCAPE THE CELLAR ===
+
+[Place: Cellar | Walks: 0 | Steps: 0 | Deaths: 0]
+What do you do?
+  1) Walk 1
+  2) Walk 2
+  3) Die
+  0) Quit
+> 1
+You walked 1 step.
+
+[Place: Cellar | Walks: 1 | Steps: 1 | Deaths: 0]
+What do you do?
+  1) Walk 1
+  2) Walk 2
+  3) Die
+  0) Quit
+> 2
+You walked 2 steps.
+
+[Place: Cellar | Walks: 2 | Steps: 3 | Deaths: 0]
+What do you do?
+  1) Walk 1
+  2) Walk 2
+  3) Die
+  0) Quit
+> 2
+You walked 2 steps.
+
+[Place: Cellar | Walks: 3 | Steps: 5 | Deaths: 0]
+What do you do?
+  1) Walk 1
+  2) Walk 2
+  3) Die
+  0) Quit
+> 3
+*** YOU DIED. All progress is lost. ***
+Total deaths so far: 1
+
+[Place: Cellar | Walks: 0 | Steps: 0 | Deaths: 1]
+What do you do?
+  1) Walk 1
+  2) Walk 2
+  3) Die
+  0) Quit
+> 1
+You walked 1 step.
+
+[Place: Cellar | Walks: 1 | Steps: 1 | Deaths: 1]
+What do you do?
+  1) Walk 1
+  2) Walk 2
+  3) Die
+  0) Quit
+> 9
+Invalid choice. Pick 0 to 3.
+> 0
+You give up. Goodbye.
