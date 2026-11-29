@@ -139,6 +139,35 @@ reset_game:
         ret
 
 ; ============================================================
+; check_prereq(required_mask)
+;   Args: [ebp+8] = REC_REQUIRES mask (low byte of a dword)
+;   Returns: EAX = 1 if all required flags are held, else 0
+;   Preserves: all registers except EAX and EFLAGS
+; ============================================================
+check_prereq:
+        enter   0, 0
+        mov     al, [gs_flags]
+        not     al                      ; bits for flags the player lacks
+        test    al, [ebp+8]             ; is any missing flag required?
+        setz    al
+        and     eax, 1                  ; return a full dword boolean
+        leave
+        ret
+
+; ============================================================
+; grant_flags(grant_mask)
+;   Args: [ebp+8] = REC_GRANTS mask (low byte of a dword)
+;   Returns: nothing
+;   Preserves: all registers except EAX and EFLAGS
+; ============================================================
+grant_flags:
+        enter   0, 0
+        mov     al, [ebp+8]
+        or      [gs_flags], al
+        leave
+        ret
+
+; ============================================================
 ; print_status()
 ;   Prints: [Place: X | Walks: n | Steps: n | Deaths: n]
 ;   Args: none   Returns: nothing
