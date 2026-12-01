@@ -8,9 +8,13 @@
 ;   +0  dd name      +4  dd success      +8  dd fail/hint
 ;   +12 db requires  +13 db grants       +14 db special   +15 db danger
 ;
-; Text is placeholder (Day 1). Content replaces the strings on
-; Day 2; the record bytes below are the frozen puzzle chain.
+; Lines are kept under 72 columns; 10 is a newline inside a string.
+; The clue numbers come from game.inc so the text and the lock
+; can't drift apart.
 ; ============================================================
+
+%defstr CLUE_A_TEXT CLUE_A_VALUE
+%defstr CLUE_B_TEXT CLUE_B_VALUE
 
 segment .data
 
@@ -25,25 +29,39 @@ nm_vault        db "Use the vault panel", 0
 nm_gate         db "Open the exit gate", 0
 
 ; ---- success text ------------------------------------------
-ok_bed          db "[TODO] Under the straw you find an old oil lamp. You light it.", 0
-ok_markings     db "[TODO] Scratched into the wall: the first clue number (CLUE_A).", 0
-ok_stone        db "[TODO] Behind the stone lies a rusty key. You take it.", 0
-ok_door         db "[TODO] The key turns. The cell door swings open.", 0
-ok_plaque       db "[TODO] The plaque gives the second clue (CLUE_B) and the rule.", 0
-ok_lever        db "[TODO] Gears grind. The vault grate rises.", 0
-ok_vault        db "[TODO] The panel clicks open. Inside is the exit token.", 0
-ok_gate         db "[TODO] The token fits. The gate opens and you escape!", 0
+ok_bed          db "You dig through the rotten straw and find an oil lamp and a", 10
+                db "flint. The lamp sputters to life, and the cellar comes into view.", 0
+ok_markings     db "By lamplight the scratches turn into words, left by an old", 10
+                db "prisoner: 'A = ", CLUE_A_TEXT, ". Remember it.'", 0
+ok_stone        db "The lamp shows iron jaws set behind the stone. You reach around", 10
+                db "them, and your fingers close on a rusty key.", 0
+ok_door         db "The rusty key grinds in the lock, then turns. The cell door", 10
+                db "creaks open onto a narrow corridor.", 0
+ok_plaque       db "A brass plaque in the corridor reads:", 10
+                db "  'B = ", CLUE_B_TEXT, ". The vault obeys the keeper's rule:", 10
+                db "   shift A left by two, then XOR it with B.'", 0
+ok_lever        db "You haul the lever down. Chains rattle somewhere ahead, and the", 10
+                db "iron grate over the vault rises.", 0
+ok_vault        db "The panel clicks and swings open. Inside lies a bronze exit token.", 0
+ok_gate         db "The token drops into the slot. Gears turn, the gate lifts, and", 10
+                db "you step out into the cold night air. You are free!", 0
 
 ; ---- failure / hint text -----------------------------------
 ; Records with danger = 1 kill the player with this text.
-fail_bed        db "[TODO] Nothing else here.", 0
-fail_markings   db "[TODO] It is too dark to read anything.", 0
-fail_stone      db "[TODO] You reach into the dark. A trap snaps shut on your hand.", 0
-fail_door       db "[TODO] The door is locked.", 0
-fail_plaque     db "[TODO] It is beyond the bars, out of reach.", 0
-fail_lever      db "[TODO] It is beyond the bars, out of reach.", 0
-fail_vault      db "[TODO] A grate blocks the panel. You still need both clues.", 0
-fail_gate       db "[TODO] No token. The alarm sounds and the guards arrive.", 0
+fail_bed        db "There is nothing else in the bed but straw.", 0
+fail_markings   db "You feel scratches in the wall, but it is too dark to read", 10
+                db "them. If only you had some light.", 0
+fail_stone      db "You reach blindly into the gap behind the stone. Iron jaws", 10
+                db "snap shut on your arm. The trap was waiting in the dark.", 0
+fail_door       db "The cell door is locked tight. Its keyhole is crusted with rust.", 0
+fail_plaque     db "Through the bars you glimpse a brass plaque down the corridor,", 10
+                db "too far away to read.", 0
+fail_lever      db "A lever sits in the corridor, just beyond your reach through", 10
+                db "the bars.", 0
+fail_vault      db "The vault panel will not budge. You need the grate open and", 10
+                db "both clues before you can work out its code.", 0
+fail_gate       db "You heave at the gate with no token. An alarm bell clangs, and", 10
+                db "boots thunder down the corridor. The guards have found you.", 0
 
 ; ---- the table ---------------------------------------------
 ;                 name         success      fail

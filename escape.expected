@@ -16,7 +16,8 @@ Invalid choice. Pick 0 to 6.
 > 9
 Invalid choice. Pick 0 to 6.
 > 2
-[TODO] It is too dark to read anything.
+You feel scratches in the wall, but it is too dark to read
+them. If only you had some light.
 
 [Place: Cellar | Deaths: 0]
 What do you do?
@@ -28,7 +29,7 @@ What do you do?
   6) Pull the lever
   0) Quit
 > 4
-[TODO] The door is locked.
+The cell door is locked tight. Its keyhole is crusted with rust.
 
 [Place: Cellar | Deaths: 0]
 What do you do?
@@ -40,7 +41,8 @@ What do you do?
   6) Pull the lever
   0) Quit
 > 5
-[TODO] It is beyond the bars, out of reach.
+Through the bars you glimpse a brass plaque down the corridor,
+too far away to read.
 
 [Place: Cellar | Deaths: 0]
 What do you do?
@@ -52,7 +54,8 @@ What do you do?
   6) Pull the lever
   0) Quit
 > 6
-[TODO] It is beyond the bars, out of reach.
+A lever sits in the corridor, just beyond your reach through
+the bars.
 
 [Place: Cellar | Deaths: 0]
 What do you do?
@@ -64,7 +67,8 @@ What do you do?
   6) Pull the lever
   0) Quit
 > 3
-[TODO] You reach into the dark. A trap snaps shut on your hand.
+You reach blindly into the gap behind the stone. Iron jaws
+snap shut on your arm. The trap was waiting in the dark.
 *** YOU DIED. All progress is lost. ***
 Total deaths so far: 1
 
@@ -78,7 +82,8 @@ What do you do?
   6) Pull the lever
   0) Quit
 > 2
-[TODO] It is too dark to read anything.
+You feel scratches in the wall, but it is too dark to read
+them. If only you had some light.
 
 [Place: Cellar | Deaths: 1]
 What do you do?
@@ -90,7 +95,8 @@ What do you do?
   6) Pull the lever
   0) Quit
 > 1
-[TODO] Under the straw you find an old oil lamp. You light it.
+You dig through the rotten straw and find an oil lamp and a
+flint. The lamp sputters to life, and the cellar comes into view.
 
 [Place: Cellar | Deaths: 1]
 What do you do?
@@ -102,7 +108,7 @@ What do you do?
   6) Pull the lever
   0) Quit
 > 4
-[TODO] The door is locked.
+The cell door is locked tight. Its keyhole is crusted with rust.
 
 [Place: Cellar | Deaths: 1]
 What do you do?
@@ -114,7 +120,8 @@ What do you do?
   6) Pull the lever
   0) Quit
 > 2
-[TODO] Scratched into the wall: the first clue number (CLUE_A).
+By lamplight the scratches turn into words, left by an old
+prisoner: 'A = 7. Remember it.'
 
 [Place: Cellar | Deaths: 1]
 What do you do?
@@ -126,7 +133,8 @@ What do you do?
   6) Pull the lever
   0) Quit
 > 3
-[TODO] Behind the stone lies a rusty key. You take it.
+The lamp shows iron jaws set behind the stone. You reach around
+them, and your fingers close on a rusty key.
 
 [Place: Cellar | Deaths: 1]
 What do you do?
@@ -138,7 +146,8 @@ What do you do?
   6) Pull the lever
   0) Quit
 > 4
-[TODO] The key turns. The cell door swings open.
+The rusty key grinds in the lock, then turns. The cell door
+creaks open onto a narrow corridor.
 
 [Place: Cellar | Deaths: 1]
 What do you do?
@@ -150,7 +159,9 @@ What do you do?
   6) Pull the lever
   0) Quit
 > 5
-[TODO] The plaque gives the second clue (CLUE_B) and the rule.
+A brass plaque in the corridor reads:
+  'B = 9. The vault obeys the keeper's rule:
+   shift A left by two, then XOR it with B.'
 
 [Place: Cellar | Deaths: 1]
 What do you do?
@@ -162,7 +173,8 @@ What do you do?
   6) Pull the lever
   0) Quit
 > 6
-[TODO] Gears grind. The vault grate rises.
+You haul the lever down. Chains rattle somewhere ahead, and the
+iron grate over the vault rises.
 
 [Place: Cellar | Deaths: 1]
 What do you do?

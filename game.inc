@@ -27,6 +27,14 @@ TOKEN_FLAG       equ (1 << TOKEN_BIT)
 SPARE_FLAG       equ (1 << SPARE_BIT)
 
 ; ------------------------------------------------------------
+; Combination-lock clues. The wall markings show A and the
+; plaque shows B and the rule, so the text is built from these.
+;   vault code = (CLUE_A_VALUE shl 2) xor CLUE_B_VALUE = 21
+; ------------------------------------------------------------
+%define CLUE_A_VALUE 7
+%define CLUE_B_VALUE 9
+
+; ------------------------------------------------------------
 ; Places (index into place_names table)
 ; ------------------------------------------------------------
 PLACE_CELLAR     equ 0     ; where the player wakes up
