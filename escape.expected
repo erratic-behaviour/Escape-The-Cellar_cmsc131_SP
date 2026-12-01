@@ -16,7 +16,7 @@ Invalid choice. Pick 0 to 6.
 > 9
 Invalid choice. Pick 0 to 6.
 > 2
-[TODO] It is too dark to read anything.
+It is too dark to read the scratches. Find a lamp first.
 
 [Place: Cellar | Deaths: 0]
 What do you do?
@@ -28,7 +28,7 @@ What do you do?
   6) Pull the lever
   0) Quit
 > 4
-[TODO] The door is locked.
+The cell door is locked. Look for a key inside the cellar.
 
 [Place: Cellar | Deaths: 0]
 What do you do?
@@ -40,7 +40,7 @@ What do you do?
   6) Pull the lever
   0) Quit
 > 5
-[TODO] It is beyond the bars, out of reach.
+You can see the plaque beyond the bars. Unlock the cell door to read it.
 
 [Place: Cellar | Deaths: 0]
 What do you do?
@@ -52,7 +52,7 @@ What do you do?
   6) Pull the lever
   0) Quit
 > 6
-[TODO] It is beyond the bars, out of reach.
+The lever is in the corridor. Unlock the cell door to reach it.
 
 [Place: Cellar | Deaths: 0]
 What do you do?
@@ -64,7 +64,7 @@ What do you do?
   6) Pull the lever
   0) Quit
 > 3
-[TODO] You reach into the dark. A trap snaps shut on your hand.
+You reach behind the stone in the dark. A hidden trap snaps shut.
 *** YOU DIED. All progress is lost. ***
 Total deaths so far: 1
 
@@ -78,7 +78,7 @@ What do you do?
   6) Pull the lever
   0) Quit
 > 2
-[TODO] It is too dark to read anything.
+It is too dark to read the scratches. Find a lamp first.
 
 [Place: Cellar | Deaths: 1]
 What do you do?
@@ -90,7 +90,7 @@ What do you do?
   6) Pull the lever
   0) Quit
 > 1
-[TODO] Under the straw you find an old oil lamp. You light it.
+You lift the straw mattress and find an oil lamp. Its flame lights the cellar.
 
 [Place: Cellar | Deaths: 1]
 What do you do?
@@ -102,7 +102,7 @@ What do you do?
   6) Pull the lever
   0) Quit
 > 4
-[TODO] The door is locked.
+The cell door is locked. Look for a key inside the cellar.
 
 [Place: Cellar | Deaths: 1]
 What do you do?
@@ -114,7 +114,7 @@ What do you do?
   6) Pull the lever
   0) Quit
 > 2
-[TODO] Scratched into the wall: the first clue number (CLUE_A).
+By lamplight, you read the cuts in the stone: A = 6.
 
 [Place: Cellar | Deaths: 1]
 What do you do?
@@ -126,7 +126,7 @@ What do you do?
   6) Pull the lever
   0) Quit
 > 3
-[TODO] Behind the stone lies a rusty key. You take it.
+By lamplight, you avoid the trap and take a rusty key from behind the stone.
 
 [Place: Cellar | Deaths: 1]
 What do you do?
@@ -138,7 +138,7 @@ What do you do?
   6) Pull the lever
   0) Quit
 > 4
-[TODO] The key turns. The cell door swings open.
+The rusty key turns. The cell door swings open onto a narrow corridor.
 
 [Place: Cellar | Deaths: 1]
 What do you do?
@@ -150,7 +150,7 @@ What do you do?
   6) Pull the lever
   0) Quit
 > 5
-[TODO] The plaque gives the second clue (CLUE_B) and the rule.
+The plaque reads: B = 10. Shift A left by 2 bits, then XOR with B. Enter the result in decimal.
 
 [Place: Cellar | Deaths: 1]
 What do you do?
@@ -162,7 +162,7 @@ What do you do?
   6) Pull the lever
   0) Quit
 > 6
-[TODO] Gears grind. The vault grate rises.
+You pull the lever. The chain rattles and the vault grate rises.
 
 [Place: Cellar | Deaths: 1]
 What do you do?

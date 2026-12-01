@@ -7,9 +7,6 @@
 ;
 ;   +0  dd name      +4  dd success      +8  dd fail/hint
 ;   +12 db requires  +13 db grants       +14 db special   +15 db danger
-;
-; Text is placeholder (Day 1). Content replaces the strings on
-; Day 2; the record bytes below are the frozen puzzle chain.
 ; ============================================================
 
 segment .data
@@ -25,25 +22,25 @@ nm_vault        db "Use the vault panel", 0
 nm_gate         db "Open the exit gate", 0
 
 ; ---- success text ------------------------------------------
-ok_bed          db "[TODO] Under the straw you find an old oil lamp. You light it.", 0
-ok_markings     db "[TODO] Scratched into the wall: the first clue number (CLUE_A).", 0
-ok_stone        db "[TODO] Behind the stone lies a rusty key. You take it.", 0
-ok_door         db "[TODO] The key turns. The cell door swings open.", 0
-ok_plaque       db "[TODO] The plaque gives the second clue (CLUE_B) and the rule.", 0
-ok_lever        db "[TODO] Gears grind. The vault grate rises.", 0
-ok_vault        db "[TODO] The panel clicks open. Inside is the exit token.", 0
-ok_gate         db "[TODO] The token fits. The gate opens and you escape!", 0
+ok_bed          db "You lift the straw mattress and find an oil lamp. Its flame lights the cellar.", 0
+ok_markings     db "By lamplight, you read the cuts in the stone: A = 6.", 0
+ok_stone        db "By lamplight, you avoid the trap and take a rusty key from behind the stone.", 0
+ok_door         db "The rusty key turns. The cell door swings open onto a narrow corridor.", 0
+ok_plaque       db "The plaque reads: B = 10. Shift A left by 2 bits, then XOR with B. Enter the result in decimal.", 0
+ok_lever        db "You pull the lever. The chain rattles and the vault grate rises.", 0
+ok_vault        db "The lock clicks open. You take a brass exit token from the vault.", 0
+ok_gate         db "The brass token fits. The gate swings open and you step into the dawn.", 0
 
 ; ---- failure / hint text -----------------------------------
 ; Records with danger = 1 kill the player with this text.
-fail_bed        db "[TODO] Nothing else here.", 0
-fail_markings   db "[TODO] It is too dark to read anything.", 0
-fail_stone      db "[TODO] You reach into the dark. A trap snaps shut on your hand.", 0
-fail_door       db "[TODO] The door is locked.", 0
-fail_plaque     db "[TODO] It is beyond the bars, out of reach.", 0
-fail_lever      db "[TODO] It is beyond the bars, out of reach.", 0
-fail_vault      db "[TODO] A grate blocks the panel. You still need both clues.", 0
-fail_gate       db "[TODO] No token. The alarm sounds and the guards arrive.", 0
+fail_bed        db "The straw is cold and damp. Try lifting the mattress.", 0
+fail_markings   db "It is too dark to read the scratches. Find a lamp first.", 0
+fail_stone      db "You reach behind the stone in the dark. A hidden trap snaps shut.", 0
+fail_door       db "The cell door is locked. Look for a key inside the cellar.", 0
+fail_plaque     db "You can see the plaque beyond the bars. Unlock the cell door to read it.", 0
+fail_lever      db "The lever is in the corridor. Unlock the cell door to reach it.", 0
+fail_vault      db "To use the panel, raise the vault grate and read both the wall markings and the plaque.", 0
+fail_gate       db "Without the token, the gate sounds an alarm. Guards rush down the corridor.", 0
 
 ; ---- the table ---------------------------------------------
 ;                 name         success      fail
