@@ -46,6 +46,8 @@ An object succeeds when every flag in `REC_REQUIRES` is set. Success prints `REC
 | 7 | Vault panel | `GRATE_OPEN_FLAG`, `CLUE_A_FLAG`, `CLUE_B_FLAG` | Submit the correct code to get `TOKEN_FLAG` | Hint for missing flags, death for a wrong code |
 | 8 | Exit gate | `TOKEN_FLAG` | Escape | Death |
 
-After finding the lamp, either the wall markings or the loose stone can come first. After opening the cell door, the plaque and lever can also be used in either order. Both clues and the open grate are required at the vault panel. The clue values and final combination formula are pending.
+After finding the lamp, either the wall markings or the loose stone can come first. After opening the cell door, the plaque and lever can also be used in either order. Both clues and the open grate are required at the vault panel.
+
+The wall markings give `A = 6`. The plaque gives `B = 10` and tells the player to shift `A` left by two bits, XOR the result with `B`, and enter the decimal result. The planned vault panel will validate `(6 << 2) XOR 10 = 18`.
 
 The *Escape the Cellar* CMSC 131 proposal (pages 3–5) describes the planned puzzle behavior and restart rules.

@@ -31,8 +31,9 @@ Choices `1` through `6` let you play from searching the bed through opening the 
 |---|---|
 | `escape.asm` | Game engine: main loop, menu, game state, restart |
 | `game.inc` | Names for flags, places, objects and the object record layout |
-| `objects.inc` | Object records and placeholder text |
+| `objects.inc` | Object records, story text, and hints |
 | `escape.input` / `escape.expected` | Scripted test input and its expected output |
+| `tests/open-grate.input` | Successful route through opening the vault grate |
 | [DESIGN.md](DESIGN.md) | Game state, object layout and puzzle dependencies |
 | `Makefile`, `driver.c`, `cdecl.h` | Course build files and C driver |
 | `asm_io.asm`, `asm_io.inc`, `print_uint.inc` | Course I/O routines (Paul Carter, see `LICENSE`) |
@@ -43,3 +44,5 @@ Choices `1` through `6` let you play from searching the bed through opening the 
 - `escape.expected` contains the full stdout transcript, including prompts, echoed choices, blank lines and the final newline.
 
 The current pair exercises all six playable objects, prerequisite hints, out-of-range choices, and a trap that resets progress. Use `make replay` to review the transcript. `make check` compares the transcript with `diff` and fails on a mismatch or a nonzero game exit. It accepts both LF and CRLF line endings.
+
+To replay just the successful route, run `make replay STDIN='< tests/open-grate.input'`. The script uses choices `1` through `6` to open the grate, then enters `0` to quit.
