@@ -12,6 +12,8 @@ Aparicio, Escabarte, Moscoso, Moser, Valentin
 - [NASM](https://www.nasm.us/)
 - GCC that can build 32-bit programs (`-m32`)
 - Make (`mingw32-make` on Windows, aliased to `make`)
+- A POSIX shell and GNU `diff` for `make check` (Git Bash or MSYS2 on Windows)
+
 ## Build and run
  
 ```
@@ -28,9 +30,13 @@ make clean    # delete build output
 | `escape.asm` | Game engine: main loop, menu, game state, restart |
 | `game.inc` | Names for flags, places, objects and the object record layout |
 | `escape.input` / `escape.expected` | Scripted test input and its expected output |
+| [DESIGN.md](DESIGN.md) | Game state, object layout and puzzle dependencies |
 | `Makefile`, `driver.c`, `cdecl.h` | Course build files and C driver |
 | `asm_io.asm`, `asm_io.inc`, `print_uint.inc` | Course I/O routines (Paul Carter, see `LICENSE`) |
  
 ## Testing
  
-Test scripts end with `0` (quit). If a script runs out of input before that, `read_int` never sees end of input and the game loops forever.
+- `escape.input` contains one decimal menu choice per line. End with `0` (quit) so the engine exits before reaching end of input.
+- `escape.expected` contains the full stdout transcript, including prompts, echoed choices, blank lines and the final newline.
+
+The current pair exercises walking, death and reset, an invalid choice, and quitting. Use `make replay` to review the transcript without comparing it. `make check` compares the transcript with `diff` and fails on a mismatch or a nonzero game exit. It accepts both LF and CRLF line endings.
