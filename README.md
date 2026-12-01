@@ -23,12 +23,15 @@ make check    # build, run escape.input, compare with escape.expected
 make clean    # delete build output
 ```
 
+Choices `1` through `6` let you play from searching the bed through opening the vault grate. Enter `0` to quit. The vault panel and exit gate are planned.
+
 ## Files
  
 | File | Purpose |
 |---|---|
 | `escape.asm` | Game engine: main loop, menu, game state, restart |
 | `game.inc` | Names for flags, places, objects and the object record layout |
+| `objects.inc` | Object records and placeholder text |
 | `escape.input` / `escape.expected` | Scripted test input and its expected output |
 | [DESIGN.md](DESIGN.md) | Game state, object layout and puzzle dependencies |
 | `Makefile`, `driver.c`, `cdecl.h` | Course build files and C driver |
@@ -39,4 +42,4 @@ make clean    # delete build output
 - `escape.input` contains one decimal menu choice per line. End with `0` (quit) so the engine exits before reaching end of input.
 - `escape.expected` contains the full stdout transcript, including prompts, echoed choices, blank lines and the final newline.
 
-The current pair exercises walking, death and reset, an invalid choice, and quitting. Use `make replay` to review the transcript without comparing it. `make check` compares the transcript with `diff` and fails on a mismatch or a nonzero game exit. It accepts both LF and CRLF line endings.
+The current pair exercises all six playable objects, prerequisite hints, out-of-range choices, and a trap that resets progress. Use `make replay` to review the transcript. `make check` compares the transcript with `diff` and fails on a mismatch or a nonzero game exit. It accepts both LF and CRLF line endings.

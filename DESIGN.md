@@ -1,10 +1,10 @@
 # Escape the Cellar design
 
-The current build uses the Walk, Die, and Quit menu. The eight-object table provides data for the planned puzzle flow below.
+The current build plays through opening the vault grate. The table also holds the planned vault panel and exit gate.
 
 ## Object record offsets
 
-`obj_table` in [objects.inc](objects.inc) has eight 16-byte records in `OBJ_*` order. Use `obj_table + (index << REC_SHIFT)` for a zero-based index. In the planned object menu, choices 1 through 8 map to indices 0 through 7.
+`obj_table` in [objects.inc](objects.inc) has eight 16-byte records in `OBJ_*` order. The menu uses the first six records, accepts `0` to quit, and reprompts on choices outside `0` through `6`. For each object choice, the engine subtracts one, checks the zero-based index, and uses `shl` by `REC_SHIFT` to get the record address as `obj_table + (index << REC_SHIFT)`.
 
 | Byte offset | Size (bytes) | Constant | Field |
 | ---: | ---: | --- | --- |
@@ -20,6 +20,8 @@ The current build uses the Walk, Die, and Quit menu. The eight-object table prov
 
 The constants in [game.inc](game.inc) define the bits in `gs_flags`. Startup and death clear that byte along with the rest of `game_state`. Death increments `death_count`, which sits outside the reset block and survives the restart.
 
+An object succeeds when every flag in `REC_REQUIRES` is set. Success prints `REC_SUCCESS` and adds `REC_GRANTS` to `gs_flags` with `or`. A missing prerequisite prints `REC_FAIL`. If `REC_DANGER` is set, the game then restarts. A hint leaves progress intact.
+
 | Bit | Mask | Constant | Meaning |
 | ---: | --- | --- | --- |
 | 0 | `0x01` | `LAMP_FLAG` | Lamp found and cellar lit |
@@ -31,7 +33,7 @@ The constants in [game.inc](game.inc) define the bits in `gs_flags`. Startup and
 | 6 | `0x40` | `TOKEN_FLAG` | Exit token taken from the vault |
 | 7 | `0x80` | `SPARE_FLAG` | Reserved |
 
-## Planned puzzle map
+## Puzzle map
 
 | Choice | Object | Requires | Success | Failure |
 | ---: | --- | --- | --- | --- |
