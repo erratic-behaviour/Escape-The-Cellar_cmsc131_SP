@@ -8,6 +8,7 @@
 
 %include "asm_io.inc"
 %include "game.inc"
+%include "objects.inc"
 
 ; ------------------------------------------------------------
 segment .data

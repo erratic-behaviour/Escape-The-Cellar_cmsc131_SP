@@ -27,6 +27,7 @@ make clean    # delete build output
 |---|---|
 | `escape.asm` | Game engine: main loop, menu, game state, restart |
 | `game.inc` | Names for flags, places, objects and the object record layout |
+| `objects.inc` | Object table (one 16-byte record per object) and its text |
 | `escape.input` / `escape.expected` | Scripted test input and its expected output |
 | `Makefile`, `driver.c`, `cdecl.h` | Course build files and C driver |
 | `asm_io.asm`, `asm_io.inc`, `print_uint.inc` | Course I/O routines (Paul Carter, see `LICENSE`) |
