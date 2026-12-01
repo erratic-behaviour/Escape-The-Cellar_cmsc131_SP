@@ -1,58 +1,177 @@
 === ESCAPE THE CELLAR ===
 
-[Place: Cellar | Walks: 0 | Steps: 0 | Deaths: 0]
+[Place: Cellar | Deaths: 0]
 What do you do?
-  1) Walk 1
-  2) Walk 2
-  3) Die
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
   0) Quit
-> 1
-You walked 1 step.
-
-[Place: Cellar | Walks: 1 | Steps: 1 | Deaths: 0]
-What do you do?
-  1) Walk 1
-  2) Walk 2
-  3) Die
-  0) Quit
+> -1
+Invalid choice. Pick 0 to 6.
+> 7
+Invalid choice. Pick 0 to 6.
+> 9
+Invalid choice. Pick 0 to 6.
 > 2
-You walked 2 steps.
+[TODO] It is too dark to read anything.
 
-[Place: Cellar | Walks: 2 | Steps: 3 | Deaths: 0]
+[Place: Cellar | Deaths: 0]
 What do you do?
-  1) Walk 1
-  2) Walk 2
-  3) Die
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
   0) Quit
-> 2
-You walked 2 steps.
+> 4
+[TODO] The door is locked.
 
-[Place: Cellar | Walks: 3 | Steps: 5 | Deaths: 0]
+[Place: Cellar | Deaths: 0]
 What do you do?
-  1) Walk 1
-  2) Walk 2
-  3) Die
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  0) Quit
+> 5
+[TODO] It is beyond the bars, out of reach.
+
+[Place: Cellar | Deaths: 0]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  0) Quit
+> 6
+[TODO] It is beyond the bars, out of reach.
+
+[Place: Cellar | Deaths: 0]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
   0) Quit
 > 3
+[TODO] You reach into the dark. A trap snaps shut on your hand.
 *** YOU DIED. All progress is lost. ***
 Total deaths so far: 1
 
-[Place: Cellar | Walks: 0 | Steps: 0 | Deaths: 1]
+[Place: Cellar | Deaths: 1]
 What do you do?
-  1) Walk 1
-  2) Walk 2
-  3) Die
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  0) Quit
+> 2
+[TODO] It is too dark to read anything.
+
+[Place: Cellar | Deaths: 1]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
   0) Quit
 > 1
-You walked 1 step.
+[TODO] Under the straw you find an old oil lamp. You light it.
 
-[Place: Cellar | Walks: 1 | Steps: 1 | Deaths: 1]
+[Place: Cellar | Deaths: 1]
 What do you do?
-  1) Walk 1
-  2) Walk 2
-  3) Die
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
   0) Quit
-> 9
-Invalid choice. Pick 0 to 3.
+> 4
+[TODO] The door is locked.
+
+[Place: Cellar | Deaths: 1]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  0) Quit
+> 2
+[TODO] Scratched into the wall: the first clue number (CLUE_A).
+
+[Place: Cellar | Deaths: 1]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  0) Quit
+> 3
+[TODO] Behind the stone lies a rusty key. You take it.
+
+[Place: Cellar | Deaths: 1]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  0) Quit
+> 4
+[TODO] The key turns. The cell door swings open.
+
+[Place: Cellar | Deaths: 1]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  0) Quit
+> 5
+[TODO] The plaque gives the second clue (CLUE_B) and the rule.
+
+[Place: Cellar | Deaths: 1]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  0) Quit
+> 6
+[TODO] Gears grind. The vault grate rises.
+
+[Place: Cellar | Deaths: 1]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  0) Quit
 > 0
 You give up. Goodbye.
