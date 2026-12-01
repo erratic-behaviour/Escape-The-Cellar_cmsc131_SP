@@ -37,7 +37,7 @@ START_PLACE      equ PLACE_CELLAR
 
 ; ------------------------------------------------------------
 ; Interactive objects (index into the object table, 0-based)
-; The menu shows them as 1..8
+; Menu choices are one-based.
 ; ------------------------------------------------------------
 OBJ_BED            equ 0   ; finds the lamp
 OBJ_WALL_MARKINGS  equ 1   ; clue A (needs LAMP)
@@ -67,10 +67,7 @@ SPECIAL_COMBO    equ 1
 SPECIAL_EXIT     equ 2
 
 ; ------------------------------------------------------------
-; Menu choices (current test build)
+; Menu choices
 ; ------------------------------------------------------------
 CHOICE_QUIT      equ 0
-CHOICE_WALK1     equ 1
-CHOICE_WALK2     equ 2
-CHOICE_DIE       equ 3
-CHOICE_MAX       equ 3
+ACTIVE_OBJ_COUNT equ OBJ_LEVER + 1
