@@ -31,12 +31,14 @@ Choices `1` through `8` let you play from searching the bed to opening the exit 
 |---|---|
 | `escape.asm` | Game engine: main loop, menu, game state, restart |
 | `puzzle.asm` | Flag operations, object outcomes, and vault code validation |
+| `engine.asm` | String routines `str_len` and `copy_text` |
 | `game.inc` | Names for flags, places, objects and the object record layout |
 | `objects.inc` | Object records, story text, and hints |
 | `escape.input` / `escape.expected` | Scripted test input and its expected output |
 | `tests/open-grate.input` | Successful route through opening the vault grate |
 | `tests/win.input` | Full winning route from a fresh start |
 | `lanes/puzzle/` | Isolated tests for the three puzzle cards |
+| `lanes/engine/` | Isolated test for the string routines |
 | [DESIGN.md](DESIGN.md) | Game state, object layout and puzzle dependencies |
 | `Makefile`, `driver.c`, `cdecl.h` | Course build files and C driver |
 | `asm_io.asm`, `asm_io.inc`, `print_uint.inc` | Course I/O routines (Paul Carter, see `LICENSE`) |
@@ -44,6 +46,8 @@ Choices `1` through `8` let you play from searching the bed to opening the exit 
 ## Testing
  
 Run `make -f Makefile -f lanes/puzzle/puzzle.mk test-puzzle` to test all three puzzle cards against the lane stubs. Use `test-puzzle1`, `test-puzzle2`, or `test-puzzle3` to run one card. The lane links the course I/O routines for `dump_mem` and the scripted vault input.
+
+Run `make -f Makefile -f lanes/engine/engine.mk test-engine` to test `str_len` and `copy_text`. A failed check exits with its number.
 
 - `escape.input` contains one number per line. Put the decimal code on the next line when the panel prompts for it. End by winning at the gate or choosing `0` so the engine exits before reaching end of input.
 - `escape.expected` contains the full stdout transcript, including prompts, echoed numbers, blank lines and the final newline.
