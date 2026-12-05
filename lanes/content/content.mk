@@ -46,7 +46,7 @@ test-content-screens: $(CONTENT_BIN)
 	@./$(CONTENT_BIN) > $(CONTENT_DIR)/run.out || { \
 	    echo "FAIL: test-content-screens (driver exited with status $$?)"; exit 1; }; \
 	tr -d '\r' < $(CONTENT_DIR)/run.out | grep '^\[' > $(CONTENT_DIR)/markers.out; \
-	if diff -u --label markers.expected --label "what the driver printed" \
+	if diff -u --strip-trailing-cr --label markers.expected --label "what the driver printed" \
 	        $(CONTENT_DIR)/markers.expected $(CONTENT_DIR)/markers.out; then \
 	    echo "PASS: test-content-screens"; status=0; \
 	else \
