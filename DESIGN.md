@@ -62,4 +62,15 @@ The wall markings give `A = 5`. The plaque gives `B = 3` and tells the player to
 
 The main loop handles `OUT_WIN` by printing the victory banner and final death count, then exiting with status `0`.
 
+## String routine contracts
+
+The routines in [engine.asm](engine.asm) are cdecl and preserve `EBX`, `ESI`, `EDI`, and `EBP`. Only `EAX`, `ECX`, `EDX`, and `EFLAGS` change. Each runs `cld` first, because the caller may have left the direction flag set.
+
+| Routine | Result |
+| --- | --- |
+| `str_len(s)` | Returns in `EAX` the number of bytes before the terminating `0`, found with `repne scasb`. |
+| `copy_text(dest, src, len)` | Copies `len` bytes with `rep movsb` and returns `len` in `EAX`. It adds no `0`, and `dest` must not overlap `src`. |
+
+After each valid menu choice, `remember_choice` in `escape.asm` measures the chosen name with `str_len` and copies it into the 32-byte `input_buf` with `copy_text`. A name longer than 31 bytes is cut, and `input_buf` always ends with a `0`.
+
 The *Escape the Cellar* CMSC 131 proposal (pages 3–5) describes the planned puzzle behavior and restart rules.

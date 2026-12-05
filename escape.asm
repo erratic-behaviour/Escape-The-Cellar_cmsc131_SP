@@ -10,8 +10,10 @@
 %include "game.inc"
 %include "objects.inc"
 
-        extern  use_object
-        global  flags, die
+        extern  use_object, str_len, copy_text
+        global  flags, die, input_buf
+
+INPUT_BUF_SIZE  equ 32          ; CONTRACT A: input_buf is 32 bytes
 
 ; ------------------------------------------------------------
 segment .data
@@ -57,6 +59,9 @@ GAME_STATE_SIZE equ $ - game_state
         alignb  4
 death_count     resd 1
 
+; Name of the object chosen last, 0-terminated (CONTRACT A).
+input_buf       resb INPUT_BUF_SIZE
+
 ; ------------------------------------------------------------
 segment .text
         global  _asm_main
@@ -87,7 +92,8 @@ _asm_main:
         dec     eax                     ; convert menu choice to object index
         shl     eax, REC_SHIFT
         add     eax, obj_table
-        push    eax
+        push    eax                     ; the record, for both calls below
+        call    remember_choice
         call    use_object
         add     esp, 4
         cmp     eax, OUT_WIN
@@ -197,6 +203,40 @@ print_menu:
         call    print_nl
 
         pop     ebx
+        leave
+        ret
+
+; ============================================================
+; remember_choice(record)
+;   Copies the chosen object's menu name into input_buf, using
+;   str_len for its length and copy_text for the bytes. A name
+;   longer than INPUT_BUF_SIZE - 1 is cut; input_buf always ends
+;   with a 0.
+;   Args: [ebp+8] = address of the object's record
+;   Returns: nothing
+;   Preserves: EBX, ESI, EDI, EBP (EAX, ECX, EDX may change)
+; ============================================================
+remember_choice:
+        enter   0, 0
+
+        mov     eax, [ebp+8]
+        push    dword [eax + OBJ_NAME]
+        call    str_len                 ; EAX = length of the name
+        add     esp, 4
+
+        cmp     eax, INPUT_BUF_SIZE - 1
+        jbe     .fits
+        mov     eax, INPUT_BUF_SIZE - 1 ; leave room for the 0
+.fits:
+        mov     byte [input_buf + eax], 0
+
+        mov     edx, [ebp+8]
+        push    eax                     ; len
+        push    dword [edx + OBJ_NAME]  ; src
+        push    dword input_buf         ; dest
+        call    copy_text
+        add     esp, 12
+
         leave
         ret
 
