@@ -1,58 +1,426 @@
 === ESCAPE THE CELLAR ===
 
-[Place: Cellar | Walks: 0 | Steps: 0 | Deaths: 0]
+[Place: Cellar | Deaths: 0]
 What do you do?
-  1) Walk 1
-  2) Walk 2
-  3) Die
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
+  0) Quit
+> -1
+Invalid choice. Pick 0 to 8.
+> 9
+Invalid choice. Pick 0 to 8.
+> 7
+[HINT] To use the panel, raise the vault grate and read both the wall markings and the plaque.
+
+[Place: Cellar | Deaths: 0]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
+  0) Quit
+> 2
+[HINT] It is too dark to read the scratches. Find a lamp first.
+
+[Place: Cellar | Deaths: 0]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
+  0) Quit
+> 4
+[HINT] The cell door is locked. Look for a key inside the cellar.
+
+[Place: Cellar | Deaths: 0]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
+  0) Quit
+> 5
+[HINT] You can see the plaque beyond the bars. Unlock the cell door to read it.
+
+[Place: Cellar | Deaths: 0]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
+  0) Quit
+> 6
+[HINT] The lever is in the corridor. Unlock the cell door to reach it.
+
+[Place: Cellar | Deaths: 0]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
   0) Quit
 > 1
-You walked 1 step.
+[OK] You lift the straw mattress and find an oil lamp. Its flame lights the cellar.
 
-[Place: Cellar | Walks: 1 | Steps: 1 | Deaths: 0]
+[Place: Cellar | Deaths: 0]
 What do you do?
-  1) Walk 1
-  2) Walk 2
-  3) Die
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
+  0) Quit
+> 8
+Without the token, the gate sounds an alarm. Guards rush down the corridor.
+*** YOU DIED ***
+Total deaths: 1
+You wake on the straw mattress. The cellar is dark again.
+
+[Place: Cellar | Deaths: 1]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
   0) Quit
 > 2
-You walked 2 steps.
+[HINT] It is too dark to read the scratches. Find a lamp first.
 
-[Place: Cellar | Walks: 2 | Steps: 3 | Deaths: 0]
+[Place: Cellar | Deaths: 1]
 What do you do?
-  1) Walk 1
-  2) Walk 2
-  3) Die
-  0) Quit
-> 2
-You walked 2 steps.
-
-[Place: Cellar | Walks: 3 | Steps: 5 | Deaths: 0]
-What do you do?
-  1) Walk 1
-  2) Walk 2
-  3) Die
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
   0) Quit
 > 3
-*** YOU DIED. All progress is lost. ***
-Total deaths so far: 1
+You reach behind the stone in the dark. A hidden trap snaps shut.
+*** YOU DIED ***
+Total deaths: 2
+You wake on the straw mattress. The cellar is dark again.
 
-[Place: Cellar | Walks: 0 | Steps: 0 | Deaths: 1]
+[Place: Cellar | Deaths: 2]
 What do you do?
-  1) Walk 1
-  2) Walk 2
-  3) Die
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
+  0) Quit
+> 2
+[HINT] It is too dark to read the scratches. Find a lamp first.
+
+[Place: Cellar | Deaths: 2]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
   0) Quit
 > 1
-You walked 1 step.
+[OK] You lift the straw mattress and find an oil lamp. Its flame lights the cellar.
 
-[Place: Cellar | Walks: 1 | Steps: 1 | Deaths: 1]
+[Place: Cellar | Deaths: 2]
 What do you do?
-  1) Walk 1
-  2) Walk 2
-  3) Die
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
   0) Quit
-> 9
-Invalid choice. Pick 0 to 3.
-> 0
-You give up. Goodbye.
+> 4
+[HINT] The cell door is locked. Look for a key inside the cellar.
+
+[Place: Cellar | Deaths: 2]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
+  0) Quit
+> 3
+[OK] By lamplight, you avoid the trap and take a rusty key from behind the stone.
+
+[Place: Cellar | Deaths: 2]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
+  0) Quit
+> 4
+[OK] The rusty key turns. The cell door swings open onto a narrow corridor.
+
+[Place: Cellar | Deaths: 2]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
+  0) Quit
+> 5
+[OK] The plaque reads: B = 3. Shift A left by 2 bits, then XOR with B. Enter the result in decimal.
+
+[Place: Cellar | Deaths: 2]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
+  0) Quit
+> 6
+[OK] You pull the lever. The chain rattles and the vault grate rises.
+
+[Place: Cellar | Deaths: 2]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
+  0) Quit
+> 7
+[HINT] To use the panel, raise the vault grate and read both the wall markings and the plaque.
+
+[Place: Cellar | Deaths: 2]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
+  0) Quit
+> 2
+[OK] By lamplight, you read the cuts in the stone: A = 5.
+
+[Place: Cellar | Deaths: 2]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
+  0) Quit
+> 7
+[CODE] Enter the vault code:
+24
+The panel rejects the code. A trap snaps shut.
+*** YOU DIED ***
+Total deaths: 3
+You wake on the straw mattress. The cellar is dark again.
+
+[Place: Cellar | Deaths: 3]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
+  0) Quit
+> 7
+[HINT] To use the panel, raise the vault grate and read both the wall markings and the plaque.
+
+[Place: Cellar | Deaths: 3]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
+  0) Quit
+> 2
+[HINT] It is too dark to read the scratches. Find a lamp first.
+
+[Place: Cellar | Deaths: 3]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
+  0) Quit
+> 1
+[OK] You lift the straw mattress and find an oil lamp. Its flame lights the cellar.
+
+[Place: Cellar | Deaths: 3]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
+  0) Quit
+> 2
+[OK] By lamplight, you read the cuts in the stone: A = 5.
+
+[Place: Cellar | Deaths: 3]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
+  0) Quit
+> 3
+[OK] By lamplight, you avoid the trap and take a rusty key from behind the stone.
+
+[Place: Cellar | Deaths: 3]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
+  0) Quit
+> 4
+[OK] The rusty key turns. The cell door swings open onto a narrow corridor.
+
+[Place: Cellar | Deaths: 3]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
+  0) Quit
+> 5
+[OK] The plaque reads: B = 3. Shift A left by 2 bits, then XOR with B. Enter the result in decimal.
+
+[Place: Cellar | Deaths: 3]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
+  0) Quit
+> 6
+[OK] You pull the lever. The chain rattles and the vault grate rises.
+
+[Place: Cellar | Deaths: 3]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
+  0) Quit
+> 7
+[CODE] Enter the vault code:
+23
+[OK] The lock clicks open. You take a brass exit token from the vault.
+
+[Place: Cellar | Deaths: 3]
+What do you do?
+  1) Search the bed
+  2) Read the wall markings
+  3) Pry at the loose stone
+  4) Try the cell door
+  5) Read the wall plaque
+  6) Pull the lever
+  7) Use the vault panel
+  8) Open the exit gate
+  0) Quit
+> 8
+[OK] The brass token fits. The gate swings open and you step into the dawn.
+*** YOU ESCAPED THE CELLAR ***
+Total deaths: 3

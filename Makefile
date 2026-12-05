@@ -60,11 +60,14 @@ CFLAGS := -m32
 PROG ?= escape
 BIN  := $(PROG)$(EXE)
 
-$(BIN): $(PROG).obj asm_io.obj driver.o
+$(BIN): $(PROG).obj asm_io.obj driver.o $(if $(filter escape,$(PROG)),puzzle.obj)
 	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
 
 %.obj: %.asm
 	$(NASM) $(ASFLAGS) $< -o $@
+
+escape.obj: asm_io.inc game.inc objects.inc
+puzzle.obj: asm_io.inc game.inc
 
 driver.o: driver.c cdecl.h
 	$(CC) $(CFLAGS) -c $< -o $@
@@ -73,9 +76,7 @@ run: $(BIN)
 	./$(BIN)
 
 # check feeds $(PROG).input on stdin when that file exists. Every program that
-# calls read_int needs it: without a file to read from, the program waits on a
-# keyboard that isn't there and check hangs instead of failing. escape has no
-# .input, so it runs exactly as it always did.
+# calls read_int needs it so check can run unattended.
 #
 # $(wildcard) is make's own test rather than the shell's, which keeps this one
 # line working the same way under Git Bash and under a Linux shell.
@@ -107,7 +108,7 @@ replay: $(BIN)
 # that printed the right bytes and then died therefore passed the check. The
 # capture closes that hole: a nonzero status fails the check on its own, and
 # the message says so.
-check: $(BIN)
+check: $(if $(filter escape,$(PROG)),escape.input) $(PROG).expected $(BIN)
 	@./$(BIN) $(STDIN) > $(OUTPUT); \
 	status=$$?; \
 	if [ $$status -ne 0 ]; then \
