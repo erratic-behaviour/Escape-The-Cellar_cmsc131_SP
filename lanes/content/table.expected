@@ -1,0 +1,16 @@
+row 1 req=0 grant=1 type=0 danger=0 ok=yes hint=yes | Search the straw bed
+row 2 req=1 grant=2 type=0 danger=0 ok=yes hint=yes | Read the wall markings
+row 3 req=1 grant=4 type=0 danger=1 ok=yes hint=yes | Pry at the loose stone
+row 4 req=4 grant=8 type=0 danger=0 ok=yes hint=yes | Try the cell door
+row 5 req=8 grant=16 type=0 danger=0 ok=yes hint=yes | Read the wall plaque
+row 6 req=8 grant=32 type=0 danger=0 ok=yes hint=yes | Pull the lever
+row 7 req=50 grant=64 type=1 danger=0 ok=yes hint=yes | Use the vault panel
+row 8 req=64 grant=0 type=2 danger=1 ok=yes hint=yes | Open the exit gate
+size=128
+clue A text:
+[OK] In the lamplight you read deep scratches in the wall:
+the number 5, cut over and over. Someone wanted it remembered.
+clue B text:
+[OK] A brass plaque in the corridor reads: THE SECOND NUMBER
+IS 3. SHIFT THE FIRST NUMBER LEFT BY TWO, THEN XOR IT
+WITH THE SECOND.

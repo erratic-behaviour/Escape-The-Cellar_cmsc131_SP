@@ -1,0 +1,135 @@
+; ============================================================
+; data.asm - Escape the Cellar: object table and object text
+; Group AssMB | CMSC 131 | Content lane (Escabarte)
+;
+; CONTENT 1 and CONTENT 2. Exports object_table and
+; object_table_end. Every value comes from CONTRACT A.
+;
+; Record layout, 16 bytes per object (CONTRACT A):
+;   address = object_table + (index shl 4), index = menu number - 1
+;
+;   offset  size  field       meaning
+;   +0      dd    OBJ_NAME    pointer to the name shown in the menu
+;   +4      dd    OBJ_OK      pointer to the success text ([OK] ...)
+;   +8      dd    OBJ_HINT    pointer to the hint text ([HINT] ...)
+;   +12     db    OBJ_REQ     flags needed before the object works
+;   +13     db    OBJ_GRANT   flags granted when it works
+;   +14     db    OBJ_TYPE    0 normal, 1 combination lock, 2 exit
+;   +15     db    OBJ_DANGER  1 = using it too early kills
+; ============================================================
+
+; ---- CONTRACT A: flag bits ---------------------------------
+LAMP            equ 0x01        ; bit 0 the lamp has been found
+CLUE_A          equ 0x02        ; bit 1 wall markings read
+KEY             equ 0x04        ; bit 2 rusty key taken
+DOOR_OPEN       equ 0x08        ; bit 3 cell door unlocked
+CLUE_B          equ 0x10        ; bit 4 plaque read
+GRATE_OPEN      equ 0x20        ; bit 5 vault grate open
+TOKEN           equ 0x40        ; bit 6 exit token taken
+SPARE           equ 0x80        ; bit 7 reserved
+
+; ---- CONTRACT A: record layout -----------------------------
+OBJ_NAME        equ 0
+OBJ_OK          equ 4
+OBJ_HINT        equ 8
+OBJ_REQ         equ 12
+OBJ_GRANT       equ 13
+OBJ_TYPE        equ 14
+OBJ_DANGER      equ 15
+OBJ_SIZE        equ 16
+OBJ_COUNT       equ 8
+
+TYPE_NORMAL     equ 0
+TYPE_LOCK       equ 1
+TYPE_EXIT       equ 2
+
+%macro OBJ 7                    ; name, ok, hint, req, grant, type, danger
+        dd      %1, %2, %3
+        db      %4, %5, %6, %7
+%endmacro
+
+; ---- CONTRACT A: combination lock clues --------------------
+; %define rather than equ so %defstr can put the digits in the
+; clue texts. Change a value here and its text follows.
+%define CLUE_A_VALUE 5
+%define CLUE_B_VALUE 3
+%defstr CLUE_A_TEXT CLUE_A_VALUE
+%defstr CLUE_B_TEXT CLUE_B_VALUE
+
+segment .data
+        global  object_table, object_table_end
+
+; ---- 1. Bed ------------------------------------------------
+nm_bed          db "Search the straw bed", 0
+ok_bed          db "[OK] Under the damp straw your hand closes on an old oil lamp.", 10
+                db "You light it, and a weak yellow glow fills the cellar.", 0
+hint_bed        db "[HINT] Only damp straw is left. Look around the cellar.", 0
+
+; ---- 2. Wall markings (shows clue A) -----------------------
+nm_markings     db "Read the wall markings", 0
+ok_markings     db "[OK] In the lamplight you read deep scratches in the wall:", 10
+                db "the number ", CLUE_A_TEXT, ", cut over and over. Someone wanted it remembered.", 0
+hint_markings   db "[HINT] Your fingers find scratches in the stone, but it is", 10
+                db "too dark to read them. You need some light.", 0
+
+; ---- 3. Loose stone (danger: fatal in the dark) ------------
+nm_stone        db "Pry at the loose stone", 0
+ok_stone        db "[OK] You work the stone free. The lamp shows an iron trap", 10
+                db "in the gap, and behind it a rusty key. You lift the key out.", 0
+hint_stone      db "[HINT] One stone sticks out of the wall. The gap behind it", 10
+                db "is pitch black, and reaching in blind would be a mistake.", 0
+
+; ---- 4. Cell door ------------------------------------------
+nm_door         db "Try the cell door", 0
+ok_door         db "[OK] The rusty key turns with a screech. The cell door", 10
+                db "swings open onto a narrow corridor.", 0
+hint_door       db "[HINT] The cell door is locked. Its keyhole is as rusty", 10
+                db "as everything else down here.", 0
+
+; ---- 5. Wall plaque (shows clue B and the rule) ------------
+nm_plaque       db "Read the wall plaque", 0
+ok_plaque       db "[OK] A brass plaque in the corridor reads: THE SECOND NUMBER", 10
+                db "IS ", CLUE_B_TEXT, ". SHIFT THE FIRST NUMBER LEFT BY TWO, THEN XOR IT", 10
+                db "WITH THE SECOND.", 0
+hint_plaque     db "[HINT] Through the bars you can see a plaque on the corridor", 10
+                db "wall, but it is out of reach.", 0
+
+; ---- 6. Lever ----------------------------------------------
+nm_lever        db "Pull the lever", 0
+ok_lever        db "[OK] You haul the heavy lever down. Chains rattle inside the", 10
+                db "walls, and the iron grate in front of the vault rises.", 0
+hint_lever      db "[HINT] A lever sticks out of the corridor wall, beyond the", 10
+                db "bars and out of reach.", 0
+
+; ---- 7. Vault panel (combination lock) ---------------------
+nm_vault        db "Use the vault panel", 0
+ok_vault        db "[OK] The lock clicks and the vault door swings open. Inside", 10
+                db "lies a bronze token stamped with the shape of a gate.", 0
+hint_vault      db "[HINT] You cannot work the vault yet. The grate must be up,", 10
+                db "and you need both numbers before you try a code.", 0
+
+; ---- 8. Exit gate (danger: alarm without the token) --------
+nm_gate         db "Open the exit gate", 0
+ok_gate         db "[OK] The token drops into the slot by the gate, and a bolt", 10
+                db "slides back somewhere in the stone.", 0
+hint_gate       db "[HINT] The exit gate has an empty slot the size of a coin.", 10
+                db "Forcing the gate without it would raise the alarm.", 0
+
+; ---- the table (row order = menu numbers 1..8) -------------
+;               name         ok           hint           req                         grant       type         danger
+        align   4                       ; keep the dword pointers aligned
+object_table:
+        OBJ     nm_bed,      ok_bed,      hint_bed,      0,                          LAMP,       TYPE_NORMAL, 0
+        OBJ     nm_markings, ok_markings, hint_markings, LAMP,                       CLUE_A,     TYPE_NORMAL, 0
+        OBJ     nm_stone,    ok_stone,    hint_stone,    LAMP,                       KEY,        TYPE_NORMAL, 1
+        OBJ     nm_door,     ok_door,     hint_door,     KEY,                        DOOR_OPEN,  TYPE_NORMAL, 0
+        OBJ     nm_plaque,   ok_plaque,   hint_plaque,   DOOR_OPEN,                  CLUE_B,     TYPE_NORMAL, 0
+        OBJ     nm_lever,    ok_lever,    hint_lever,    DOOR_OPEN,                  GRATE_OPEN, TYPE_NORMAL, 0
+        OBJ     nm_vault,    ok_vault,    hint_vault,    GRATE_OPEN | CLUE_A | CLUE_B, TOKEN,    TYPE_LOCK,   0
+        OBJ     nm_gate,     ok_gate,     hint_gate,     TOKEN,                      0,          TYPE_EXIT,   1
+object_table_end:
+
+; The build fails if a row is added, dropped or the wrong size.
+%if (object_table_end - object_table) != OBJ_COUNT * OBJ_SIZE
+  %error "object_table must be OBJ_COUNT records of OBJ_SIZE bytes"
+%endif
