@@ -100,8 +100,11 @@ What do you do?
   8) Open the exit gate
   0) Quit
 > 8
-Without the token, the gate sounds an alarm. Guards rush down the corridor.
+[DEAD]
 *** YOU DIED ***
+You pulled at the exit gate with no token. An alarm bell rang,
+and the guards arrived before you could run.
+Everything you found is lost. You wake up in the cellar again.
 Total deaths: 1
 You wake on the straw mattress. The cellar is dark again.
 
@@ -131,8 +134,11 @@ What do you do?
   8) Open the exit gate
   0) Quit
 > 3
-You reach behind the stone in the dark. A hidden trap snaps shut.
+[DEAD]
 *** YOU DIED ***
+You reached into the dark behind the loose stone. Iron jaws
+snapped shut on your arm. Without a light you never saw the trap.
+Everything you found is lost. You wake up in the cellar again.
 Total deaths: 2
 You wake on the straw mattress. The cellar is dark again.
 
@@ -276,8 +282,11 @@ What do you do?
 > 7
 [CODE] Enter the vault code:
 24
-The panel rejects the code. A trap snaps shut.
+[DEAD]
 *** YOU DIED ***
+You entered the wrong code. The vault panel hissed, and the
+trap inside was released.
+Everything you found is lost. You wake up in the cellar again.
 Total deaths: 3
 You wake on the straw mattress. The cellar is dark again.
 

@@ -10,7 +10,7 @@
 %include "game.inc"
 %include "objects.inc"
 
-        extern  use_object
+        extern  use_object, show_death
         global  flags, die
 
 ; ------------------------------------------------------------
@@ -24,9 +24,6 @@ menu_quit       db "  0) Quit", 0
 prompt_msg      db "> ", 0
 invalid_msg     db "Invalid choice. Pick 0 to 8.", 0
 
-die_msg         db "*** YOU DIED ***", 0
-fail_combo      db "The panel rejects the code. A trap snaps shut.", 0
-death_reasons   dd fail_stone, fail_gate, fail_combo
 restart_msg     db "You wake on the straw mattress. The cellar is dark again.", 0
 victory_msg     db "*** YOU ESCAPED THE CELLAR ***", 0
 death_total_msg db "Total deaths: ", 0
@@ -234,15 +231,14 @@ read_choice:
 die:
         enter   0, 0
 
+        push    dword [ebp+8]
+
+        call    show_death
+
+        add     esp, 4
+
         inc     dword [death_count]
 
-        mov     eax, [ebp+8]
-        mov     eax, [death_reasons + eax*4 - 4]
-        call    print_string
-        call    print_nl
-        mov     eax, die_msg
-        call    print_string
-        call    print_nl
         call    print_death_total
 
         call    reset_game
