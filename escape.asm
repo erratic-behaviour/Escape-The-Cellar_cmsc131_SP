@@ -10,6 +10,9 @@
 %include "game.inc"
 %include "objects.inc"
 
+        extern  use_object
+        global  flags, die
+
 ; ------------------------------------------------------------
 segment .data
 ; ------------------------------------------------------------
@@ -19,10 +22,14 @@ menu_indent     db "  ", 0
 menu_separator  db ") ", 0
 menu_quit       db "  0) Quit", 0
 prompt_msg      db "> ", 0
-invalid_msg     db "Invalid choice. Pick 0 to 6.", 0
+invalid_msg     db "Invalid choice. Pick 0 to 8.", 0
 
-die_msg         db "*** YOU DIED. All progress is lost. ***", 0
-die_count_msg   db "Total deaths so far: ", 0
+die_msg         db "*** YOU DIED ***", 0
+fail_combo      db "The panel rejects the code. A trap snaps shut.", 0
+death_reasons   dd fail_stone, fail_gate, fail_combo
+restart_msg     db "You wake on the straw mattress. The cellar is dark again.", 0
+victory_msg     db "*** YOU ESCAPED THE CELLAR ***", 0
+death_total_msg db "Total deaths: ", 0
 bye_msg         db "You give up. Goodbye.", 0
 
 st_place        db "[Place: ", 0
@@ -42,7 +49,7 @@ segment .bss
 ; Everything that must be wiped on death lives in ONE block so
 ; a single rep stosb clears it.
 game_state:
-gs_flags        resb 1          ; puzzle flag bits (see game.inc)
+flags           resb 1          ; Contract A: the first byte of game_state
 gs_place        resb 1          ; current PLACE_*
 GAME_STATE_SIZE equ $ - game_state
 
@@ -78,16 +85,26 @@ _asm_main:
         je      .quit
 
         dec     eax                     ; convert menu choice to object index
+        shl     eax, REC_SHIFT
+        add     eax, obj_table
         push    eax
         call    use_object
         add     esp, 4
-        jmp     .main_loop
+        cmp     eax, OUT_WIN
+        jne     .main_loop
+
+        mov     eax, victory_msg
+        call    print_string
+        call    print_nl
+        call    print_death_total
+        jmp     .finish
 
 .quit:
         mov     eax, bye_msg
         call    print_string
         call    print_nl
 
+.finish:
         popa
         mov     eax, 0                  ; return 0 to the C driver
         leave
@@ -115,35 +132,6 @@ reset_game:
 
         pop     ecx
         pop     edi
-        leave
-        ret
-
-; ============================================================
-; check_prereq(required_mask)
-;   Args: [ebp+8] = REC_REQUIRES mask (low byte of a dword)
-;   Returns: EAX = 1 if all required flags are held, else 0
-;   Preserves: all registers except EAX and EFLAGS
-; ============================================================
-check_prereq:
-        enter   0, 0
-        mov     al, [gs_flags]
-        not     al                      ; bits for flags the player lacks
-        test    al, [ebp+8]             ; is any missing flag required?
-        setz    al
-        and     eax, 1                  ; return a full dword boolean
-        leave
-        ret
-
-; ============================================================
-; grant_flags(grant_mask)
-;   Args: [ebp+8] = REC_GRANTS mask (low byte of a dword)
-;   Returns: nothing
-;   Preserves: all registers except EAX and EFLAGS
-; ============================================================
-grant_flags:
-        enter   0, 0
-        mov     al, [ebp+8]
-        or      [gs_flags], al
         leave
         ret
 
@@ -197,7 +185,7 @@ print_menu:
         call    print_string
         mov     eax, ebx
         shl     eax, REC_SHIFT
-        mov     eax, [obj_table + eax + REC_NAME]
+        mov     eax, [obj_table + eax + OBJ_NAME]
         call    print_string
         call    print_nl
         inc     ebx
@@ -236,72 +224,49 @@ read_choice:
         jmp     .retry
 
 ; ============================================================
-; use_object(index)
-;   Checks prerequisites before granting flags or reporting failure.
-;   Args: [ebp+8] = zero-based object index (dword)
-;   Returns: nothing
-;   Preserves: all registers except EAX and EFLAGS
-; ============================================================
-use_object:
-        enter   0, 0
-        push    ebx
-
-        mov     ebx, [ebp+8]
-        cmp     ebx, ACTIVE_OBJ_COUNT
-        jae     .done
-        shl     ebx, REC_SHIFT
-        add     ebx, obj_table
-
-        movzx   eax, byte [ebx + REC_REQUIRES]
-        push    eax
-        call    check_prereq
-        add     esp, 4
-        test    eax, eax
-        jz      .failed
-
-        movzx   eax, byte [ebx + REC_GRANTS]
-        push    eax
-        call    grant_flags
-        add     esp, 4
-        mov     eax, [ebx + REC_SUCCESS]
-        call    print_string
-        call    print_nl
-        jmp     .done
-
-.failed:
-        mov     eax, [ebx + REC_FAIL]
-        call    print_string
-        call    print_nl
-        cmp     byte [ebx + REC_DANGER], 0
-        je      .done
-        call    do_die
-.done:
-        pop     ebx
-        leave
-        ret
-
-; ============================================================
-; do_die()
-;   Increments the death counter, shows the death screen, and
+; die(reason)
+;   Prints the cause, increments the death counter, and
 ;   restarts the game. The program keeps running.
-;   Args: none   Returns: nothing
+;   Args: [ebp+8] = DEATH_DARK, DEATH_GATE, or DEATH_CODE
+;   Returns: nothing
 ;   Preserves: all registers except EAX
 ; ============================================================
-do_die:
+die:
         enter   0, 0
 
         inc     dword [death_count]
 
+        mov     eax, [ebp+8]
+        mov     eax, [death_reasons + eax*4 - 4]
+        call    print_string
+        call    print_nl
         mov     eax, die_msg
         call    print_string
         call    print_nl
-        mov     eax, die_count_msg
+        call    print_death_total
+
+        call    reset_game
+        mov     eax, restart_msg
+        call    print_string
+        call    print_nl
+
+        leave
+        ret
+
+; ============================================================
+; print_death_total()
+;   Prints the cumulative total on the death and victory screens.
+;   Args: none   Returns: nothing
+;   Preserves: all registers except EAX
+; ============================================================
+print_death_total:
+        enter   0, 0
+
+        mov     eax, death_total_msg
         call    print_string
         mov     eax, [death_count]
         call    print_int
         call    print_nl
-
-        call    reset_game
 
         leave
         ret
