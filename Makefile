@@ -60,7 +60,7 @@ CFLAGS := -m32
 PROG ?= escape
 BIN  := $(PROG)$(EXE)
 
-$(BIN): $(PROG).obj asm_io.obj driver.o $(if $(filter escape,$(PROG)),puzzle.obj)
+$(BIN): $(PROG).obj asm_io.obj driver.o $(if $(filter escape,$(PROG)),puzzle.obj engine.obj)
 	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
 
 %.obj: %.asm
@@ -68,6 +68,7 @@ $(BIN): $(PROG).obj asm_io.obj driver.o $(if $(filter escape,$(PROG)),puzzle.obj
 
 escape.obj: asm_io.inc game.inc objects.inc
 puzzle.obj: asm_io.inc game.inc
+engine.obj: asm_io.inc
 
 driver.o: driver.c cdecl.h
 	$(CC) $(CFLAGS) -c $< -o $@
