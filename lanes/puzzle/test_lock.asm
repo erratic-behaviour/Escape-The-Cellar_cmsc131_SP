@@ -30,10 +30,19 @@ _asm_main:
         expect  byte [flags], 0x72
         expect  dword [die_reason], 0
 
+        expect_object OBJ_VAULT_PANEL, OUT_OK   ; leave the next input unread
+        expect  byte [flags], 0x72
+        expect  dword [die_reason], 0
+
         mov     byte [flags], 0x32
         expect_object OBJ_VAULT_PANEL, OUT_DEATH
         expect  byte [flags], 0x32
         expect  dword [die_reason], 3
+
+        mov     dword [die_reason], 0
+        expect_object OBJ_VAULT_PANEL, OUT_HINT ; end of input at the prompt
+        expect  byte [flags], 0x32
+        expect  dword [die_reason], 0
 
         xor     eax, eax
 .failed:
