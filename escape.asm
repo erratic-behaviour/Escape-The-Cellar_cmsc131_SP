@@ -10,8 +10,8 @@
 %include "game.inc"
 %include "objects.inc"
 
-        extern  use_object, str_len, copy_text
-        global  flags, die, input_buf
+        extern  use_object, restart_game, get_deaths, gs_place
+        extern  str_len, copy_text, input_buf
 
 INPUT_BUF_SIZE  equ 32          ; CONTRACT A: input_buf is 32 bytes
 
@@ -26,10 +26,6 @@ menu_quit       db "  0) Quit", 0
 prompt_msg      db "> ", 0
 invalid_msg     db "Invalid choice. Pick 0 to 8.", 0
 
-die_msg         db "*** YOU DIED ***", 0
-fail_combo      db "The panel rejects the code. A trap snaps shut.", 0
-death_reasons   dd fail_stone, fail_gate, fail_combo
-restart_msg     db "You wake on the straw mattress. The cellar is dark again.", 0
 victory_msg     db "*** YOU ESCAPED THE CELLAR ***", 0
 death_total_msg db "Total deaths: ", 0
 bye_msg         db "You give up. Goodbye.", 0
@@ -46,23 +42,7 @@ place_vault     db "Vault", 0
 place_names     dd place_cellar, place_corridor, place_vault
 
 ; ------------------------------------------------------------
-segment .bss
-; ------------------------------------------------------------
-; Everything that must be wiped on death lives in ONE block so
-; a single rep stosb clears it.
-game_state:
-flags           resb 1          ; Contract A: the first byte of game_state
-gs_place        resb 1          ; current PLACE_*
-GAME_STATE_SIZE equ $ - game_state
 
-; Lives OUTSIDE the block so it survives restarts.
-        alignb  4
-death_count     resd 1
-
-; Name of the object chosen last, 0-terminated (CONTRACT A).
-input_buf       resb INPUT_BUF_SIZE
-
-; ------------------------------------------------------------
 segment .text
         global  _asm_main
 ; ------------------------------------------------------------
@@ -74,8 +54,7 @@ _asm_main:
         enter   0, 0
         pusha
 
-        mov     dword [death_count], 0  ; only set once per program run
-        call    reset_game
+        call    restart_game
 
         mov     eax, title_msg
         call    print_string
@@ -117,31 +96,6 @@ _asm_main:
         ret
 
 ; ============================================================
-; reset_game()
-;   Clears the whole game-state block with rep stosb, then sets
-;   the start place. death_count is NOT touched.
-;   Args: none   Returns: nothing
-;   Preserves: all registers except EAX (cdecl scratch) and EFLAGS
-; ============================================================
-reset_game:
-        enter   0, 0
-        push    edi
-        push    ecx
-
-        cld
-        mov     edi, game_state
-        mov     ecx, GAME_STATE_SIZE
-        mov     al, 0
-        rep stosb
-
-        mov     byte [gs_place], START_PLACE
-
-        pop     ecx
-        pop     edi
-        leave
-        ret
-
-; ============================================================
 ; print_status()
 ;   Prints: [Place: X | Deaths: n]
 ;   Args: none   Returns: nothing
@@ -159,7 +113,7 @@ print_status:
 
         mov     eax, st_deaths
         call    print_string
-        mov     eax, [death_count]
+        call    get_deaths
         call    print_int
 
         mov     eax, st_end
@@ -264,38 +218,8 @@ read_choice:
         jmp     .retry
 
 ; ============================================================
-; die(reason)
-;   Prints the cause, increments the death counter, and
-;   restarts the game. The program keeps running.
-;   Args: [ebp+8] = DEATH_DARK, DEATH_GATE, or DEATH_CODE
-;   Returns: nothing
-;   Preserves: all registers except EAX
-; ============================================================
-die:
-        enter   0, 0
-
-        inc     dword [death_count]
-
-        mov     eax, [ebp+8]
-        mov     eax, [death_reasons + eax*4 - 4]
-        call    print_string
-        call    print_nl
-        mov     eax, die_msg
-        call    print_string
-        call    print_nl
-        call    print_death_total
-
-        call    reset_game
-        mov     eax, restart_msg
-        call    print_string
-        call    print_nl
-
-        leave
-        ret
-
-; ============================================================
 ; print_death_total()
-;   Prints the cumulative total on the death and victory screens.
+;   Prints the cumulative total on the victory screen.
 ;   Args: none   Returns: nothing
 ;   Preserves: all registers except EAX
 ; ============================================================
@@ -304,7 +228,7 @@ print_death_total:
 
         mov     eax, death_total_msg
         call    print_string
-        mov     eax, [death_count]
+        call    get_deaths
         call    print_int
         call    print_nl
 

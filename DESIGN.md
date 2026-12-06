@@ -18,7 +18,21 @@ The game runs from waking in the Cellar to opening the exit gate and seeing the 
 
 ## Puzzle flags
 
-The constants in [game.inc](game.inc) define the bits in `flags`, the byte at offset `0` of `game_state`. Startup and death clear `game_state` with `rep stosb` and restore the Cellar as the starting place. Death increments `death_count`, which sits outside the reset block and survives the restart. The player sees the cause, death banner, and running death count before waking in the Cellar in the same process.
+The constants in [game.inc](game.inc) define the bits in `flags`, the byte at offset `0` of `game_state`. [state.asm](state.asm) owns the reset block: `flags` (1 byte), `input_buf` (32 bytes), `scratch` (16 bytes), and `gs_place` (1 byte retained for the current status display). `game_state_end` marks its exclusive end. Startup and death clear this block with `rep stosb` and restore the Cellar as the starting place. `death_count` is initialized in `.data` outside the reset block and survives restart. The player sees the death screen and running count, followed by `[RESTART]` and the wake-up text, before the engine resumes its menu loop.
+
+## Death and restart contracts
+
+The routines in `state.asm` use cdecl and preserve `EBX`, `ESI`, `EDI` and `EBP`. Callers remove arguments from the stack.
+
+| Routine | Arguments | Result and effects |
+| --- | --- | --- |
+| `restart_game()` | None | Clears all resettable state, restores `START_PLACE`, keeps the death count and prints nothing. May change `EAX`, `ECX` and flags; returns with DF clear. |
+| `die(reason)` | One dword death reason | Calls `show_death(reason)` before incrementing the count, prints the new count, calls `restart_game()`, prints `[RESTART]` and the wake-up text, then returns. May change `EAX`, `ECX`, `EDX` and flags; returns with DF clear. |
+| `get_deaths()` | None | Returns the current count in `EAX`; preserves other registers and flags. Used by the engine's status and victory output. |
+
+`make test-death` links `state.asm` with a test-only `show_death` stub. It checks the entire reset range, counter persistence, two deaths, screen arguments and pre-reset state, direction flag, preserved registers, stack balance and marker order. The real build links `screens.asm` instead of the stub.
+
+## Flag assignments
 
 | Bit | Mask | Constant | Meaning |
 | ---: | --- | --- | --- |

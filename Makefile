@@ -60,7 +60,7 @@ CFLAGS := -m32
 PROG ?= escape
 BIN  := $(PROG)$(EXE)
 
-$(BIN): $(PROG).obj asm_io.obj driver.o $(if $(filter escape,$(PROG)),puzzle.obj engine.obj)
+$(BIN): $(PROG).obj asm_io.obj driver.o $(if $(filter escape,$(PROG)),puzzle.obj screens.obj engine.obj state.obj)
 	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
 
 %.obj: %.asm
@@ -68,7 +68,9 @@ $(BIN): $(PROG).obj asm_io.obj driver.o $(if $(filter escape,$(PROG)),puzzle.obj
 
 escape.obj: asm_io.inc game.inc objects.inc
 puzzle.obj: asm_io.inc game.inc
+screens.obj: asm_io.inc
 engine.obj: asm_io.inc
+state.obj: asm_io.inc game.inc
 
 driver.o: driver.c cdecl.h
 	$(CC) $(CFLAGS) -c $< -o $@
@@ -131,3 +133,6 @@ clean:
 	rm -f *.obj *.o *.exe $(PROG) $(PROG).check.out
 
 .PHONY: run replay check clean
+
+# Keep lane targets available without changing the default game target.
+-include lanes/death/death.mk
