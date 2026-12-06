@@ -106,6 +106,7 @@ You pulled at the exit gate with no token. An alarm bell rang,
 and the guards arrived before you could run.
 Everything you found is lost. You wake up in the cellar again.
 Total deaths: 1
+[RESTART]
 You wake on the straw mattress. The cellar is dark again.
 
 [Place: Cellar | Deaths: 1]
@@ -140,6 +141,7 @@ You reached into the dark behind the loose stone. Iron jaws
 snapped shut on your arm. Without a light you never saw the trap.
 Everything you found is lost. You wake up in the cellar again.
 Total deaths: 2
+[RESTART]
 You wake on the straw mattress. The cellar is dark again.
 
 [Place: Cellar | Deaths: 2]
@@ -288,6 +290,7 @@ You entered the wrong code. The vault panel hissed, and the
 trap inside was released.
 Everything you found is lost. You wake up in the cellar again.
 Total deaths: 3
+[RESTART]
 You wake on the straw mattress. The cellar is dark again.
 
 [Place: Cellar | Deaths: 3]
