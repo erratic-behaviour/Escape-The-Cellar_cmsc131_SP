@@ -18,30 +18,8 @@
 ;   +15     db    OBJ_DANGER  1 = using it too early kills
 ; ============================================================
 
-; ---- CONTRACT A: flag bits ---------------------------------
-LAMP            equ 0x01        ; bit 0 the lamp has been found
-CLUE_A          equ 0x02        ; bit 1 wall markings read
-KEY             equ 0x04        ; bit 2 rusty key taken
-DOOR_OPEN       equ 0x08        ; bit 3 cell door unlocked
-CLUE_B          equ 0x10        ; bit 4 plaque read
-GRATE_OPEN      equ 0x20        ; bit 5 vault grate open
-TOKEN           equ 0x40        ; bit 6 exit token taken
-SPARE           equ 0x80        ; bit 7 reserved
-
-; ---- CONTRACT A: record layout -----------------------------
-OBJ_NAME        equ 0
-OBJ_OK          equ 4
-OBJ_HINT        equ 8
-OBJ_REQ         equ 12
-OBJ_GRANT       equ 13
-OBJ_TYPE        equ 14
-OBJ_DANGER      equ 15
-OBJ_SIZE        equ 16
-OBJ_COUNT       equ 8
-
-TYPE_NORMAL     equ 0
-TYPE_LOCK       equ 1
-TYPE_EXIT       equ 2
+%include "asm_io.inc"
+%include "game.inc"
 
 %macro OBJ 7                    ; name, ok, hint, req, grant, type, danger
         dd      %1, %2, %3
@@ -49,10 +27,6 @@ TYPE_EXIT       equ 2
 %endmacro
 
 ; ---- CONTRACT A: combination lock clues --------------------
-; %define rather than equ so %defstr can put the digits in the
-; clue texts. Change a value here and its text follows.
-%define CLUE_A_VALUE 5
-%define CLUE_B_VALUE 3
 %defstr CLUE_A_TEXT CLUE_A_VALUE
 %defstr CLUE_B_TEXT CLUE_B_VALUE
 
@@ -119,17 +93,17 @@ hint_gate       db "[HINT] The exit gate has an empty slot the size of a coin.",
 ;               name         ok           hint           req                         grant       type         danger
         align   4                       ; keep the dword pointers aligned
 object_table:
-        OBJ     nm_bed,      ok_bed,      hint_bed,      0,                          LAMP,       TYPE_NORMAL, 0
-        OBJ     nm_markings, ok_markings, hint_markings, LAMP,                       CLUE_A,     TYPE_NORMAL, 0
-        OBJ     nm_stone,    ok_stone,    hint_stone,    LAMP,                       KEY,        TYPE_NORMAL, 1
-        OBJ     nm_door,     ok_door,     hint_door,     KEY,                        DOOR_OPEN,  TYPE_NORMAL, 0
-        OBJ     nm_plaque,   ok_plaque,   hint_plaque,   DOOR_OPEN,                  CLUE_B,     TYPE_NORMAL, 0
-        OBJ     nm_lever,    ok_lever,    hint_lever,    DOOR_OPEN,                  GRATE_OPEN, TYPE_NORMAL, 0
-        OBJ     nm_vault,    ok_vault,    hint_vault,    GRATE_OPEN | CLUE_A | CLUE_B, TOKEN,    TYPE_LOCK,   0
-        OBJ     nm_gate,     ok_gate,     hint_gate,     TOKEN,                      0,          TYPE_EXIT,   1
+        OBJ     nm_bed,      ok_bed,      hint_bed,      0,                                       LAMP_FLAG,       TYPE_NORMAL, 0
+        OBJ     nm_markings, ok_markings, hint_markings, LAMP_FLAG,                               CLUE_A_FLAG,     TYPE_NORMAL, 0
+        OBJ     nm_stone,    ok_stone,    hint_stone,    LAMP_FLAG,                               KEY_FLAG,        TYPE_NORMAL, 1
+        OBJ     nm_door,     ok_door,     hint_door,     KEY_FLAG,                                DOOR_OPEN_FLAG,  TYPE_NORMAL, 0
+        OBJ     nm_plaque,   ok_plaque,   hint_plaque,   DOOR_OPEN_FLAG,                          CLUE_B_FLAG,     TYPE_NORMAL, 0
+        OBJ     nm_lever,    ok_lever,    hint_lever,    DOOR_OPEN_FLAG,                          GRATE_OPEN_FLAG, TYPE_NORMAL, 0
+        OBJ     nm_vault,    ok_vault,    hint_vault,    GRATE_OPEN_FLAG | CLUE_A_FLAG | CLUE_B_FLAG, TOKEN_FLAG, TYPE_LOCK,   0
+        OBJ     nm_gate,     ok_gate,     hint_gate,     TOKEN_FLAG,                              0,               TYPE_EXIT,   1
 object_table_end:
 
 ; The build fails if a row is added, dropped or the wrong size.
-%if (object_table_end - object_table) != OBJ_COUNT * OBJ_SIZE
-  %error "object_table must be OBJ_COUNT records of OBJ_SIZE bytes"
+%if (object_table_end - object_table) != OBJ_COUNT * REC_SIZE
+  %error "object_table must be OBJ_COUNT records of REC_SIZE bytes"
 %endif
