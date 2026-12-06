@@ -13,11 +13,7 @@
 ; ============================================================
 
 %include "asm_io.inc"
-
-; Death reasons passed to show_death (CONTRACT B)
-DEATH_DARK      equ 1           ; loose stone without the lamp
-DEATH_GATE      equ 2           ; exit gate without the token
-DEATH_CODE      equ 3           ; wrong vault code
+%include "game.inc"
 
 segment .data
 
@@ -60,9 +56,11 @@ segment .text
 ; ============================================================
 show_intro:
         enter   0, 0
+        push    eax
         mov     eax, intro_text
         call    print_string
         call    print_nl
+        pop     eax
         leave
         ret
 
