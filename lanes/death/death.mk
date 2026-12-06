@@ -1,25 +1,27 @@
-# Run from the repository root: make test-death
 DEATH_DIR := lanes/death
-DEATH_BIN := $(DEATH_DIR)/test_death$(EXE)
+DEATH_TEST := $(DEATH_DIR)/test_state$(EXE)
 
-$(DEATH_BIN): $(DEATH_DIR)/test_death.obj $(DEATH_DIR)/stubs.obj state.obj asm_io.obj driver.o
+$(DEATH_TEST): $(DEATH_DIR)/test_state.obj state.obj screens.obj asm_io.obj driver.o
+	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
+
+$(DEATH_DIR)/test_state.obj: asm_io.inc game.inc
+
+DEATH_STUB_TEST := $(DEATH_DIR)/test_death$(EXE)
+
+$(DEATH_STUB_TEST): $(DEATH_DIR)/test_death.obj $(DEATH_DIR)/stubs.obj state.obj asm_io.obj driver.o
 	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
 
 $(DEATH_DIR)/test_death.obj $(DEATH_DIR)/stubs.obj: asm_io.inc
 
-test-death: $(DEATH_BIN) $(DEATH_DIR)/markers.expected
-	@./$(DEATH_BIN) > $(DEATH_DIR)/run.out; status=$$?; \
-	if [ $$status -ne 0 ]; then \
-	    echo "FAIL: test-death (check $$status)"; \
-	    rm -f $(DEATH_DIR)/run.out; exit $$status; \
-	fi; \
-	tr -d '\r' < $(DEATH_DIR)/run.out | grep '^\[' > $(DEATH_DIR)/markers.out; \
-	if diff -u --strip-trailing-cr $(DEATH_DIR)/markers.expected $(DEATH_DIR)/markers.out; then \
-	    echo "PASS: death state, counts, cdecl and markers"; status=0; \
-	else \
-	    echo "FAIL: death markers"; status=1; \
-	fi; \
-	rm -f $(DEATH_DIR)/run.out $(DEATH_DIR)/markers.out; \
-	exit $$status
+.PHONY: check-death-real check-death-stub
+test-death: check-death-real check-death-stub
+check-death-real: $(DEATH_TEST) $(DEATH_DIR)/markers.expected
+check-death-stub: $(DEATH_STUB_TEST) $(DEATH_DIR)/markers.expected
+check-death-real check-death-stub:
+	@out='$<.out'; trap 'rm -f "$$out"' 0; \
+	    ./$< > "$$out" || { status=$$?; cat "$$out"; exit $$status; }; \
+	    tr -d '\r' < "$$out" | awk '/^\[/ { print $$1 }' | \
+	    diff -u --strip-trailing-cr $(DEATH_DIR)/markers.expected -
+	@echo PASS: two deaths reset all state and preserve the count
 
 .PHONY: test-death

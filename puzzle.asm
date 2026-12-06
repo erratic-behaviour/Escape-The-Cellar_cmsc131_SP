@@ -8,6 +8,8 @@ global  check_prereq, grant_flags, clear_flag, use_object, check_code
 
 segment .data
 combo_prompt    db "[CODE] Enter the vault code:", 0
+invalid_code    db "[HINT] Enter the code as a whole number.", 0
+missing_code    db "[HINT] No vault code was entered.", 0
 
 segment .text
 
@@ -43,6 +45,19 @@ clear_flag:
         leave
         ret
 
+; check_code(typed): return EAX = 1 if the dword matches the vault code,
+; or 0 otherwise. Preserves EBX/ESI/EDI/EBP.
+check_code:
+        enter   0, 0
+        mov     eax, CLUE_A_VALUE
+        shl     eax, COMBO_SHIFT
+        xor     eax, CLUE_B_VALUE
+        cmp     eax, [ebp+8]
+        sete    al
+        movzx   eax, al
+        leave
+        ret
+
 ; use_object(rec): [ebp+8] points to a 16-byte object record.
 ; Returns OUT_OK after granting flags, OUT_HINT after printing a hint,
 ; OUT_DEATH after calling die(reason), or OUT_WIN after printing gate success.
@@ -61,10 +76,16 @@ use_object:
 
         cmp     byte [ebx + OBJ_TYPE], TYPE_LOCK
         jne     .success
+        test    byte [flags], TOKEN_FLAG
+        jnz     .success                ; the player already opened the vault
+.prompt_code:
         mov     eax, combo_prompt
         call    print_string
         call    print_nl
-        call    read_int
+        call    read_int_checked
+        test    edx, edx
+        js      .no_code
+        jz      .invalid_code
         mov     [esp], eax
         call    check_code
         test    eax, eax
@@ -86,10 +107,21 @@ use_object:
         mov     eax, OUT_WIN
         jmp     .done
 
+.invalid_code:
+        mov     eax, invalid_code
+        call    print_string
+        call    print_nl
+        jmp     .prompt_code
+
+.no_code:
+        mov     eax, missing_code
+        jmp     .hint
+
 .missing:
         cmp     byte [ebx + OBJ_DANGER], 1
         je      .danger
         mov     eax, [ebx + OBJ_HINT]
+.hint:
         call    print_string
         call    print_nl
         mov     eax, OUT_HINT

@@ -47,6 +47,8 @@ segment .data
 %endif
 
 int_format	    db  "%i", 0
+first_char_format   db  " %c", 0
+skip_token_format   db  "%*s", 0
 ; Added for CMSC 131. The format read_int echoes a value it just read with.
 int_echo_format     db  "%i", NL, 0
 ; End of CMSC 131 addition.
@@ -85,6 +87,7 @@ segment text public align=1 class=code use32
 segment .text
 %endif
 	global	read_int, print_int, print_string, read_char
+        global  read_int_checked
 	global  print_char, print_nl, sub_dump_regs, sub_dump_mem
         global  sub_dump_math, sub_dump_stack
         extern  _scanf, _printf, _getchar, _putchar, _fputs
@@ -105,6 +108,16 @@ read_int:
 	call	_scanf
 	pop	ecx
 	pop	ecx
+        cmp     eax, 1
+        je      .echo
+        mov     dword [ebp-4], 0
+        test    eax, eax
+        js      .no_echo
+        push    dword skip_token_format
+        call    _scanf
+        add     esp, 4
+        jmp     .no_echo
+.echo:
 	
 	; Added for CMSC 131. With stdin coming from a file there is no
 	; terminal echoing the typed digits back, so the number never appears
@@ -128,6 +141,93 @@ read_int:
 	mov	eax, [ebp-4]
 	leave
 	ret
+
+; Game input: consume one entire decimal token. EDX is 1 on success,
+; 0 for malformed/out-of-range input, or -1 at EOF. EAX holds the value.
+; Preserve EBX/ESI/EDI/EBP. Echo redirected tokens on their own line.
+read_int_checked:
+        enter   12, 0
+        push    ebx
+        push    esi
+        push    edi
+        lea     eax, [ebp-4]
+        push    eax
+        push    dword first_char_format
+        call    _scanf
+        add     esp, 8
+        cmp     eax, 1
+        jne     .eof
+        push    dword 0
+        call    __isatty
+        add     esp, 4
+        mov     [ebp-8], eax
+        movzx   ebx, byte [ebp-4]
+        xor     esi, esi                ; 0 = no digit, 1 = valid, -1 = invalid
+        xor     edi, edi                ; accumulate negatively to allow INT_MIN
+        mov     dword [ebp-12], 0
+        cmp     ebx, '-'
+        jne     .plus
+        mov     dword [ebp-12], 1
+        jmp     .next
+.plus:
+        cmp     ebx, '+'
+        je      .next
+.digit:
+        test    esi, esi
+        js      .next
+        lea     eax, [ebx-'0']
+        cmp     eax, 9
+        ja      .invalid
+        imul    edi, edi, 10
+        jo      .invalid
+        sub     edi, eax
+        jo      .invalid
+        mov     esi, 1
+        jmp     .next
+.invalid:
+        mov     esi, -1
+.next:
+        cmp     dword [ebp-8], 0
+        jne     .read
+        push    ebx
+        call    _putchar
+        add     esp, 4
+.read:
+        call    _getchar
+        mov     ebx, eax
+        cmp     eax, -1
+        je      .end_token
+        cmp     eax, ' '
+        je      .end_token
+        sub     eax, 9                  ; ASCII tab through carriage return
+        cmp     eax, 4
+        ja      .digit
+.end_token:
+        cmp     dword [ebp-8], 0
+        jne     .value
+        call    print_nl
+.value:
+        xor     edx, edx
+        xor     eax, eax
+        cmp     esi, 1
+        jne     .done
+        cmp     dword [ebp-12], 0
+        jne     .valid
+        neg     edi
+        jo      .done
+.valid:
+        mov     eax, edi
+        inc     edx
+        jmp     .done
+.eof:
+        xor     eax, eax
+        mov     edx, -1
+.done:
+        pop     edi
+        pop     esi
+        pop     ebx
+        leave
+        ret
 
 print_int:
 	enter	0,0

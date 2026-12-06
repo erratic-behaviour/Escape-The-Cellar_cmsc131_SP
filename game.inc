@@ -27,13 +27,9 @@ TOKEN_FLAG       equ (1 << TOKEN_BIT)
 SPARE_FLAG       equ (1 << SPARE_BIT)
 
 ; ------------------------------------------------------------
-; Places (index into place_names table)
+; Text storage in the restartable state block
 ; ------------------------------------------------------------
-PLACE_CELLAR     equ 0     ; where the player wakes up
-PLACE_CORRIDOR   equ 1     ; beyond the cell door
-PLACE_VAULT      equ 2     ; behind the vault grate
-PLACE_COUNT      equ 3
-START_PLACE      equ PLACE_CELLAR
+INPUT_BUF_SIZE   equ 32
 
 ; ------------------------------------------------------------
 ; Interactive objects (index into the object table, 0-based)
@@ -79,9 +75,3 @@ DEATH_CODE       equ 3
 %define CLUE_A_VALUE 5
 %define CLUE_B_VALUE 3
 %define COMBO_SHIFT  2
-
-; ------------------------------------------------------------
-; Menu choices
-; ------------------------------------------------------------
-CHOICE_QUIT      equ 0
-ACTIVE_OBJ_COUNT equ OBJ_COUNT

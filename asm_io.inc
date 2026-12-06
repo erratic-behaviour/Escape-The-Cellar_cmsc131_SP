@@ -14,7 +14,7 @@
   section .note.GNU-stack noalloc noexec nowrite progbits
 %endif
 
-	extern  read_int, print_int, print_string
+	extern  read_int, read_int_checked, print_int, print_string
 	extern	read_char, print_char, print_nl
 	extern  sub_dump_regs, sub_dump_mem, sub_dump_math, sub_dump_stack
 

@@ -2,7 +2,13 @@
 [HINT] Vault panel
 [HINT] Vault panel
 [CODE] Enter the vault code:
+abc
+[HINT] Enter the code as a whole number.
+[CODE] Enter the vault code:
 23
+[OK] Vault panel
 [OK] Vault panel
 [CODE] Enter the vault code:
 24
+[CODE] Enter the vault code:
+[HINT] No vault code was entered.

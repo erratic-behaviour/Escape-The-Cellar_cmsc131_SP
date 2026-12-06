@@ -5,13 +5,7 @@
 #   test_content  calls the screens.asm routines, and its [MARKER]
 #                 lines are compared with markers.expected
 #
-# The main Makefile owns NASM, ASFLAGS, CC, CFLAGS, LDFLAGS and EXE,
-# so read it first. From the repo root:
-#
-#   make -f Makefile -f lanes/content/content.mk test-content
-#
-# Once the main Makefile has "-include lanes/*/*.mk", plain
-# "make test-content" works too.
+# From the repo root: make test-content
 #
 # Prints PASS or FAIL for each part. FAIL shows a diff.
 
@@ -25,7 +19,7 @@ $(CONTENT_BIN): $(CONTENT_DIR)/test_content.obj screens.obj asm_io.obj driver.o
 $(TABLE_BIN): $(CONTENT_DIR)/test_table.obj data.obj asm_io.obj driver.o
 	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
 
-screens.obj $(CONTENT_DIR)/test_content.obj $(CONTENT_DIR)/test_table.obj: asm_io.inc
+$(CONTENT_DIR)/test_content.obj $(CONTENT_DIR)/test_table.obj: asm_io.inc
 
 test-content: test-content-table test-content-screens
 

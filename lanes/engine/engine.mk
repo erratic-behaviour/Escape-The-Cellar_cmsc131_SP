@@ -1,4 +1,4 @@
-# From the repo root: make -f Makefile -f lanes/engine/engine.mk test-engine
+# From the repo root: make test-engine
 ENGINE_DIR  := lanes/engine
 ENGINE_TEST := $(ENGINE_DIR)/test_strings$(EXE)
 

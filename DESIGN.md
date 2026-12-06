@@ -4,7 +4,7 @@ The game runs from waking in the Cellar to opening the exit gate and seeing the 
 
 ## Object record offsets
 
-`obj_table` in [objects.inc](objects.inc) has eight 16-byte records in `OBJ_*` order. The menu accepts `0` to quit and reprompts on choices outside `0` through `8`. For each valid object choice, the engine subtracts one and shifts by `REC_SHIFT`. It passes the resulting record address, `obj_table + (index << REC_SHIFT)`, to `use_object`.
+The menu and puzzle routines use the eight 16-byte records between `object_table` and `object_table_end` in `data.asm`. After `read_choice` accepts a number from `1` through `8`, `lookup_object(choice)` computes `object_table + ((choice - 1) << REC_SHIFT)`. The game passes that address to `use_object`. An out-of-range lookup returns a null pointer.
 
 | Byte offset | Size (bytes) | Constant | Field |
 | ---: | ---: | --- | --- |
@@ -18,21 +18,9 @@ The game runs from waking in the Cellar to opening the exit gate and seeing the 
 
 ## Puzzle flags
 
-The constants in [game.inc](game.inc) define the bits in `flags`, the byte at offset `0` of `game_state`. [state.asm](state.asm) owns the reset block: `flags` (1 byte), `input_buf` (32 bytes), `scratch` (16 bytes), and `gs_place` (1 byte retained for the current status display). `game_state_end` marks its exclusive end. Startup and death clear this block with `rep stosb` and restore the Cellar as the starting place. `death_count` is initialized in `.data` outside the reset block and survives restart. The player sees the death screen and running count, followed by `[RESTART]` and the wake-up text, before the engine resumes its menu loop.
+`state.asm` owns the block from `game_state` to `game_state_end`. It contains the flags byte, the 32-byte `input_buf`, and four dwords of scratch storage. `game.inc` defines the flag masks. At startup and after a death, `restart_game()` clears the whole block with `cld` and `rep stosb`. The cumulative `death_count` lives outside this block.
 
-## Death and restart contracts
-
-The routines in `state.asm` use cdecl and preserve `EBX`, `ESI`, `EDI` and `EBP`. Callers remove arguments from the stack.
-
-| Routine | Arguments | Result and effects |
-| --- | --- | --- |
-| `restart_game()` | None | Clears all resettable state, restores `START_PLACE`, keeps the death count and prints nothing. May change `EAX`, `ECX` and flags; returns with DF clear. |
-| `die(reason)` | One dword death reason | Calls `show_death(reason)` before incrementing the count, prints the new count, calls `restart_game()`, prints `[RESTART]` and the wake-up text, then returns. May change `EAX`, `ECX`, `EDX` and flags; returns with DF clear. |
-| `get_deaths()` | None | Returns the current count in `EAX`; preserves other registers and flags. Used by the engine's status and victory output. |
-
-`make test-death` links `state.asm` with a test-only `show_death` stub. It checks the entire reset range, counter persistence, two deaths, screen arguments and pre-reset state, direction flag, preserved registers, stack balance and marker order. The real build links `screens.asm` instead of the stub.
-
-## Flag assignments
+The status shows the furthest accessible place. Opening the cell door changes it from Cellar to Corridor. Raising the grate changes it to Vault. Clearing the flags on death restores Cellar.
 
 | Bit | Mask | Constant | Meaning |
 | ---: | --- | --- | --- |
@@ -44,6 +32,8 @@ The routines in `state.asm` use cdecl and preserve `EBX`, `ESI`, `EDI` and `EBP`
 | 5 | `0x20` | `GRATE_OPEN_FLAG` | Vault grate opened by the lever |
 | 6 | `0x40` | `TOKEN_FLAG` | Exit token taken from the vault |
 | 7 | `0x80` | `SPARE_FLAG` | Reserved |
+
+The death lane tests the reset block with both the real screen and a stub. The stub checks the reason and state at screen entry. The driver also checks stack balance, preserved registers, and the direction flag after restart.
 
 ## Puzzle map
 
@@ -72,9 +62,13 @@ The routines in [puzzle.asm](puzzle.asm) take one cdecl dword argument and prese
 | `use_object(rec)` | Prints the record's `[OK]` text and grants its flags on `OUT_OK`. An unmet safe prerequisite prints `[HINT]` and returns `OUT_HINT`. A fatal failure calls `die(reason)` and returns `OUT_DEATH`. A successful gate prints `[OK]` and returns `OUT_WIN` without granting flags. |
 | `check_code(typed)` | Returns `1` in `EAX` if the signed integer equals the result of `(CLUE_A_VALUE shl 2) xor CLUE_B_VALUE`, or `0` otherwise. |
 
-The wall markings give `A = 5`. The plaque gives `B = 3` and tells the player to shift `A` left by two bits, XOR the result with `B`, and enter the decimal result. Once all vault prerequisites are met, `use_object` prints `[CODE]` and reads a number with `read_int`. `check_code` computes `(5 << 2) XOR 3 = 23` at runtime. A match grants `TOKEN_FLAG`. A wrong code calls `die(DEATH_CODE)`.
+The wall markings give `A = 5`. The plaque gives `B = 3` and tells the player to shift `A` left by two bits and XOR the result with `B`. Once all prerequisites are met, the unsolved panel prompts with `[CODE]`. `check_code` computes `(5 << 2) XOR 3 = 23` at runtime. A match grants `TOKEN_FLAG`. A wrong numeric code calls `die(DEATH_CODE)`. Reusing the solved panel prints its success text immediately.
 
-The main loop handles `OUT_WIN` by printing the victory banner and final death count, then exiting with status `0`.
+## Input and screens
+
+`read_int_checked()` consumes one whitespace-delimited decimal token. On success it returns the signed 32-bit value in `EAX` and `1` in `EDX`. Malformed input or overflow returns `0` in `EDX`. End-of-input returns `-1` in `EDX`. At the menu, malformed input or a choice outside `1` through `8` prints `[BAD]` and repeats the prompt. At the panel, malformed input prints a hint and repeats the code prompt. End-of-input at the panel returns `OUT_HINT`, and end-of-input at the menu exits the game.
+
+`show_intro()` runs once at startup. Each turn opens with a status line and a `[MENU]` heading. On death, `die(reason)` calls `show_death(reason)` to print `[DEAD]` and its cause, increments and displays the counter, clears the state and prints `[RESTART]`. A successful exit gate returns `OUT_WIN`. The engine passes `get_deaths()` to `show_victory`, which prints `[WIN] deaths=N` and the closing story.
 
 ## String routine contracts
 

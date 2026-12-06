@@ -1,0 +1,13 @@
+*.obj
+*.o
+*.exe
+*.check.out
+/escape
+/lanes/*/*.out
+/lanes/content/test_content
+/lanes/content/test_table
+/lanes/death/test_state
+/lanes/engine/test_strings
+/lanes/puzzle/test_flags
+/lanes/puzzle/test_objects
+/lanes/puzzle/test_lock

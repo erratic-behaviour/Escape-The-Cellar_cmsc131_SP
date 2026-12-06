@@ -6,6 +6,7 @@
 #   make replay       build, then run it the way check does, with no diff
 #   make check        build, run against PROG.input if it exists, and diff
 #                     the output against PROG.expected
+#   make test-lanes   run all lane tests
 #   make clean        delete build output
 #
 # Point it at a different program with PROG:
@@ -60,17 +61,16 @@ CFLAGS := -m32
 PROG ?= escape
 BIN  := $(PROG)$(EXE)
 
-$(BIN): $(PROG).obj asm_io.obj driver.o $(if $(filter escape,$(PROG)),puzzle.obj screens.obj engine.obj state.obj)
+$(BIN): $(PROG).obj asm_io.obj driver.o $(if $(filter escape,$(PROG)),puzzle.obj engine.obj data.obj screens.obj state.obj)
 	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
+
+build: $(BIN)
 
 %.obj: %.asm
 	$(NASM) $(ASFLAGS) $< -o $@
 
-escape.obj: asm_io.inc game.inc objects.inc
-puzzle.obj: asm_io.inc game.inc
-screens.obj: asm_io.inc
+escape.obj puzzle.obj data.obj screens.obj state.obj: asm_io.inc game.inc
 engine.obj: asm_io.inc
-state.obj: asm_io.inc game.inc
 
 driver.o: driver.c cdecl.h
 	$(CC) $(CFLAGS) -c $< -o $@
@@ -130,9 +130,11 @@ check: $(if $(filter escape,$(PROG)),escape.input) $(PROG).expected $(BIN)
 	fi
 
 clean:
-	rm -f *.obj *.o *.exe $(PROG) $(PROG).check.out
+	rm -f *.obj *.o *.exe $(PROG) $(PROG).check.out lanes/*/*.obj lanes/*/*.exe lanes/*/*.out \
+	    $(patsubst %.asm,%,$(wildcard lanes/*/test_*.asm))
 
-.PHONY: run replay check clean
+include lanes/content/content.mk lanes/death/death.mk lanes/engine/engine.mk lanes/puzzle/puzzle.mk
 
-# Keep lane targets available without changing the default game target.
--include lanes/death/death.mk
+test-lanes: test-content test-death test-engine test-puzzle
+
+.PHONY: build run replay check clean test-lanes
