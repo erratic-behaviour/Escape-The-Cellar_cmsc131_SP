@@ -1,4 +1,4 @@
-# From the repo root: make -f Makefile -f lanes/puzzle/puzzle.mk test-puzzle
+# From the repo root: make test-puzzle
 PUZZLE_DIR := lanes/puzzle
 PUZZLE_FLAGS := $(PUZZLE_DIR)/test_flags$(EXE)
 PUZZLE_OBJECTS := $(PUZZLE_DIR)/test_objects$(EXE)
