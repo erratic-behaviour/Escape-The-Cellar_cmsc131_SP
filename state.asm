@@ -15,6 +15,7 @@ game_state_end:
 
 segment .data
 death_count     dd 0
+death_total_msg db "Total deaths: ", 0
 restart_msg     db "[RESTART]", 10, "You wake on the straw mattress. The cellar is dark again.", 0
 
 segment .text
@@ -35,10 +36,16 @@ restart_game:
 ; Preserves EBX/ESI/EDI/EBP.
 die:
         enter   0, 0
+        cld
         push    dword [ebp+8]
         call    show_death
         add     esp, 4
         inc     dword [death_count]
+        mov     eax, death_total_msg
+        call    print_string
+        mov     eax, [death_count]
+        call    print_int
+        call    print_nl
         call    restart_game
         mov     eax, restart_msg
         call    print_string

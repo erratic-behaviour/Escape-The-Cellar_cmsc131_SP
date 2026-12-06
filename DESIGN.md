@@ -33,6 +33,8 @@ The status shows the furthest accessible place. Opening the cell door changes it
 | 6 | `0x40` | `TOKEN_FLAG` | Exit token taken from the vault |
 | 7 | `0x80` | `SPARE_FLAG` | Reserved |
 
+The death lane tests the reset block with both the real screen and a stub. The stub checks the reason and state at screen entry. The driver also checks stack balance, preserved registers, and the direction flag after restart.
+
 ## Puzzle map
 
 | Choice | Object | Requires | Success | Failure |
@@ -66,7 +68,7 @@ The wall markings give `A = 5`. The plaque gives `B = 3` and tells the player to
 
 `read_int_checked()` consumes one whitespace-delimited decimal token. On success it returns the signed 32-bit value in `EAX` and `1` in `EDX`. Malformed input or overflow returns `0` in `EDX`. End-of-input returns `-1` in `EDX`. At the menu, malformed input or a choice outside `1` through `8` prints `[BAD]` and repeats the prompt. At the panel, malformed input prints a hint and repeats the code prompt. End-of-input at the panel returns `OUT_HINT`, and end-of-input at the menu exits the game.
 
-`show_intro()` runs once at startup. Each turn opens with a status line and a `[MENU]` heading. On death, `die(reason)` calls `show_death(reason)` to print `[DEAD]` and its cause, increments the counter, clears the state and prints `[RESTART]`. A successful exit gate returns `OUT_WIN`. The engine passes `get_deaths()` to `show_victory`, which prints `[WIN] deaths=N` and the closing story.
+`show_intro()` runs once at startup. Each turn opens with a status line and a `[MENU]` heading. On death, `die(reason)` calls `show_death(reason)` to print `[DEAD]` and its cause, increments and displays the counter, clears the state and prints `[RESTART]`. A successful exit gate returns `OUT_WIN`. The engine passes `get_deaths()` to `show_victory`, which prints `[WIN] deaths=N` and the closing story.
 
 ## String routine contracts
 
