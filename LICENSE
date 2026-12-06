@@ -47,8 +47,7 @@ Philippines Visayas:
 
 CHANGES MADE TO CARTER'S FILES
 
-All three changes are marked in place with a comment identifying them as
-additions, and all three are described in README.md.
+The course and game adaptations are listed below.
 
     asm_io.inc  gained a block, active only when ELF_TYPE is defined, that
                 remaps _asm_main to asm_main and declares a .note.GNU-stack
@@ -61,6 +60,10 @@ additions, and all three are described in README.md.
                 terminal, each one prints what it just read, since no terminal
                 is there to echo the keystrokes. A redirected run then produces
                 the same bytes as a typed one.
+
+    asm_io.asm  handles failed conversions in read_int and supplies
+                read_int_checked for signed decimal input, malformed tokens,
+                and EOF. asm_io.inc declares the new routine.
 
 
 NONCOMMERCIAL
