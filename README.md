@@ -48,6 +48,34 @@ With NASM, Make and a working `gcc -m32` toolchain on PATH, run `make build` and
 
 For the solution rather than build instructions, see the [walkthrough](docs/walkthrough.md).
 
+## Gameplay screenshots
+
+These captures follow one run: a gate death, cleared progress, the vault code prompt, and victory with one recorded death. The [demo script](docs/demo-script.md) gives the input sequence.
+
+### Gate death and restart
+
+Using the exit gate without a token triggers the alarm, increments the death count, and restarts the game.
+
+![Gate death showing the alarm, total deaths of 1, and the restart marker](slides/screenshots/01-gate-death.png)
+
+### Cleared progress
+
+After restart, the place returns to Cellar and the lever is out of reach again. The death count remains 1.
+
+![Cellar status with one death and a hint that the lever is out of reach after restart](slides/screenshots/02-cleared-progress.png)
+
+### Vault code prompt
+
+With both clues and the open grate, the vault asks for the code.
+
+![Vault code prompt after restoring the required progress](slides/screenshots/03-vault-prompt.png)
+
+### Victory
+
+Code `23` opens the vault and grants the token. The exit gate then leads to victory with `[WIN] deaths=1`.
+
+![Vault success and victory output showing one recorded death](slides/screenshots/04-victory.png)
+
 ## Files
  
 | File | Purpose |
