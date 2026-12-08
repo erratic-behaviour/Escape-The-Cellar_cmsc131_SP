@@ -62,4 +62,13 @@ The wall markings give **A = 5**. The plaque gives **B = 3** and the rule: shift
 
 The code is **23**. At the vault panel, choose `7`, then type `23` at the code prompt.
 
-> This guide follows CONTRACT A. Before the demo, replay it against the finished game and fix any wording that differs.
+## Checked against the game
+
+This guide was replayed against the integrated game (`escape.exe` built from `main`), and every claim above holds:
+
+- `1 2 3 4 5 6 7 23 8` reaches the victory screen with `[WIN] deaths=0`.
+- `1 3 2 4 6 5 7 23 8` (steps 2/3 and 5/6 swapped) also wins, and so does repeating the bed and the door.
+- Each of the three deaths prints `[DEAD]`, then `[RESTART]`, and puts you back in the cellar with the death count raised by one.
+- Dying once and then playing the winning order ends with `[WIN] deaths=1`.
+
+The menu lists 8 objects, and the winning order uses all 8 of them once, plus the code.
