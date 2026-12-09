@@ -17,12 +17,26 @@
 segment .data
 ; ------------------------------------------------------------
 title_msg       db "=== ESCAPE THE CELLAR ===", 0
-menu_head       db "[MENU]", 0
+menu_head       db "[ACTIONS]", 0
 menu_separator  db ". ", 0
+rule_msg        db "==========", 0  ; above and below each turn's screen
 prompt_msg      db "> ", 0
 invalid_msg     db "[BAD]", 10, "Invalid choice. Pick 1 to 8.", 0
 st_place        db "Place: ", 0
 st_deaths       db " | Deaths: ", 0
+st_inventory    db "Inventory: ", 0
+inv_empty       db "empty", 0
+inv_separator   db ", ", 0
+
+inv_lamp        db "Oil lamp", 0
+inv_key         db "Rusty key", 0
+inv_token       db "Bronze token", 0
+
+; Items shown in the inventory, in pickup order: dd flag mask, dd name
+inv_items       dd LAMP_FLAG,  inv_lamp
+                dd KEY_FLAG,   inv_key
+                dd TOKEN_FLAG, inv_token
+INV_COUNT       equ ($ - inv_items) / 8
 
 place_cellar    db "Cellar", 0
 place_corridor  db "Corridor", 0
@@ -43,6 +57,9 @@ _asm_main:
         mov     dword [death_count], 0  ; only set once per program run
         call    restart_game
 
+%rep GAP_LINES                          ; space above the title
+        call    print_nl
+%endrep
         mov     eax, title_msg
         call    print_string
         call    print_nl
@@ -98,13 +115,17 @@ lookup_object:
 
 ; ============================================================
 ; print_status()
-;   Prints the furthest accessible place and the cumulative death count.
+;   Opens the turn's screen: a ========== rule, the furthest
+;   accessible place with the cumulative death count, the
+;   inventory, and a blank line.
 ;   Args: none   Returns: nothing
 ;   Preserves: all registers except EAX
 ; ============================================================
 print_status:
         enter   0, 0
 
+        mov     eax, rule_msg
+        call    print_string
         call    print_nl
         mov     eax, st_place
         call    print_string
@@ -124,11 +145,62 @@ print_status:
         call    print_int
         call    print_nl
 
+        call    print_inventory
+        call    print_nl
+
+        leave
+        ret
+
+; ============================================================
+; print_inventory()
+;   Prints "Inventory: " and the items whose flags are set, in
+;   inv_items order and separated by ", ", or "empty" if none.
+;   Args: none   Returns: nothing
+;   Preserves: all registers except EAX
+; ============================================================
+print_inventory:
+        enter   0, 0
+        push    ebx
+        push    esi
+
+        mov     eax, st_inventory
+        call    print_string
+        xor     esi, esi                ; items printed so far
+        xor     ebx, ebx                ; index into inv_items
+.next:
+        mov     eax, [inv_items + ebx*8]
+        test    [flags], al
+        jz      .skip
+        test    esi, esi
+        jz      .name                   ; no separator before the first item
+        mov     eax, inv_separator
+        call    print_string
+.name:
+        mov     eax, [inv_items + ebx*8 + 4]
+        call    print_string
+        inc     esi
+.skip:
+        inc     ebx
+        cmp     ebx, INV_COUNT
+        jb      .next
+
+        test    esi, esi
+        jnz     .done
+        mov     eax, inv_empty
+        call    print_string
+.done:
+        call    print_nl
+
+        pop     esi
+        pop     ebx
         leave
         ret
 
 ; ============================================================
 ; print_menu()
+;   Prints [ACTIONS] and the eight numbered names, then
+;   GAP_LINES blank lines and the ========== rule that closes the
+;   turn's screen.
 ;   Args: none   Returns: nothing
 ;   Preserves: all registers except EAX
 ; ============================================================
@@ -153,6 +225,13 @@ print_menu:
         inc     ebx
         cmp     ebx, OBJ_COUNT
         jb      .next
+
+%rep GAP_LINES
+        call    print_nl
+%endrep
+        mov     eax, rule_msg
+        call    print_string
+        call    print_nl
 
         pop     ebx
         leave
@@ -207,6 +286,10 @@ read_choice:
         call    read_int_checked
         test    edx, edx
         js      .eof
+%rep GAP_LINES                          ; space after what the player typed
+        call    print_nl
+%endrep
+        test    edx, edx
         jz      .invalid
         cmp     eax, 1
         jl      .invalid

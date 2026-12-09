@@ -1,13 +1,22 @@
+
+
+
 === ESCAPE THE CELLAR ===
 You wake on a pile of damp straw. The air smells of mould and
 old iron, and the dark is total. Somewhere above, a door slams
 and footsteps fade away. You are locked in the cellar.
 
+From what you can make out, you're inside a jail cell like
+those you've seen in cartoons. There's light coming out of a
+gate on the other side of the bars. That could be the exit.
+
 Feel your way around. Use things in the right order, and think
 before you reach into the dark: one wrong move here is fatal.
-
+==========
 Place: Cellar | Deaths: 0
-[MENU]
+Inventory: empty
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -16,24 +25,45 @@ Place: Cellar | Deaths: 0
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > -1
+
+
+
 [BAD]
 Invalid choice. Pick 1 to 8.
 > 9
+
+
+
 [BAD]
 Invalid choice. Pick 1 to 8.
 > 0
+
+
+
 [BAD]
 Invalid choice. Pick 1 to 8.
 > oops
+
+
+
 [BAD]
 Invalid choice. Pick 1 to 8.
 > 7
+
+
+
 [HINT] You cannot work the vault yet. The grate must be up,
 and you need both numbers before you try a code.
-
+==========
 Place: Cellar | Deaths: 0
-[MENU]
+Inventory: empty
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -42,12 +72,21 @@ Place: Cellar | Deaths: 0
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 2
+
+
+
 [HINT] Your fingers find scratches in the stone, but it is
 too dark to read them. You need some light.
-
+==========
 Place: Cellar | Deaths: 0
-[MENU]
+Inventory: empty
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -56,12 +95,21 @@ Place: Cellar | Deaths: 0
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 4
+
+
+
 [HINT] The cell door is locked. Its keyhole is as rusty
 as everything else down here.
-
+==========
 Place: Cellar | Deaths: 0
-[MENU]
+Inventory: empty
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -70,12 +118,22 @@ Place: Cellar | Deaths: 0
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 5
-[HINT] Through the bars you can see a plaque on the corridor
-wall, but it is out of reach.
 
+
+
+[HINT] Through the bars you can see a plaque on the corridor
+wall. If only you could get past this cell door to take a
+better look at the markings.
+==========
 Place: Cellar | Deaths: 0
-[MENU]
+Inventory: empty
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -84,12 +142,21 @@ Place: Cellar | Deaths: 0
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 6
+
+
+
 [HINT] A lever sticks out of the corridor wall, beyond the
 bars and out of reach.
-
+==========
 Place: Cellar | Deaths: 0
-[MENU]
+Inventory: empty
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -98,12 +165,21 @@ Place: Cellar | Deaths: 0
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 1
+
+
+
 [OK] Under the damp straw your hand closes on an old oil lamp.
 You light it, and a weak yellow glow fills the cellar.
-
+==========
 Place: Cellar | Deaths: 0
-[MENU]
+Inventory: Oil lamp
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -112,18 +188,28 @@ Place: Cellar | Deaths: 0
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 8
+
+
+
 [DEAD]
+
 *** YOU DIED ***
+
 You pulled at the exit gate with no token. An alarm bell rang,
 and the guards arrived before you could run.
 Everything you found is lost. You wake up in the cellar again.
-Total deaths: 1
 [RESTART]
 You wake on the straw mattress. The cellar is dark again.
-
+==========
 Place: Cellar | Deaths: 1
-[MENU]
+Inventory: empty
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -132,12 +218,21 @@ Place: Cellar | Deaths: 1
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 2
+
+
+
 [HINT] Your fingers find scratches in the stone, but it is
 too dark to read them. You need some light.
-
+==========
 Place: Cellar | Deaths: 1
-[MENU]
+Inventory: empty
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -146,18 +241,28 @@ Place: Cellar | Deaths: 1
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 3
+
+
+
 [DEAD]
+
 *** YOU DIED ***
+
 You reached into the dark behind the loose stone. Iron jaws
 snapped shut on your arm. Without a light you never saw the trap.
 Everything you found is lost. You wake up in the cellar again.
-Total deaths: 2
 [RESTART]
 You wake on the straw mattress. The cellar is dark again.
-
+==========
 Place: Cellar | Deaths: 2
-[MENU]
+Inventory: empty
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -166,12 +271,21 @@ Place: Cellar | Deaths: 2
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 2
+
+
+
 [HINT] Your fingers find scratches in the stone, but it is
 too dark to read them. You need some light.
-
+==========
 Place: Cellar | Deaths: 2
-[MENU]
+Inventory: empty
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -180,12 +294,21 @@ Place: Cellar | Deaths: 2
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 1
+
+
+
 [OK] Under the damp straw your hand closes on an old oil lamp.
 You light it, and a weak yellow glow fills the cellar.
-
+==========
 Place: Cellar | Deaths: 2
-[MENU]
+Inventory: Oil lamp
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -194,12 +317,21 @@ Place: Cellar | Deaths: 2
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 4
+
+
+
 [HINT] The cell door is locked. Its keyhole is as rusty
 as everything else down here.
-
+==========
 Place: Cellar | Deaths: 2
-[MENU]
+Inventory: Oil lamp
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -208,12 +340,21 @@ Place: Cellar | Deaths: 2
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 3
+
+
+
 [OK] You work the stone free. The lamp shows an iron trap
 in the gap, and behind it a rusty key. You lift the key out.
-
+==========
 Place: Cellar | Deaths: 2
-[MENU]
+Inventory: Oil lamp, Rusty key
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -222,12 +363,21 @@ Place: Cellar | Deaths: 2
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 4
+
+
+
 [OK] The rusty key turns with a screech. The cell door
 swings open onto a narrow corridor.
-
+==========
 Place: Corridor | Deaths: 2
-[MENU]
+Inventory: Oil lamp, Rusty key
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -236,13 +386,21 @@ Place: Corridor | Deaths: 2
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 5
-[OK] A brass plaque in the corridor reads: THE SECOND NUMBER
-IS 3. SHIFT THE FIRST NUMBER LEFT BY TWO, THEN XOR IT
-WITH THE SECOND.
 
+
+
+[OK] A brass plaque in the corridor reads: THE SECOND NUMBER
+IS 3. XOR IT WITH THE FIRST.
+==========
 Place: Corridor | Deaths: 2
-[MENU]
+Inventory: Oil lamp, Rusty key
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -251,12 +409,21 @@ Place: Corridor | Deaths: 2
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 6
+
+
+
 [OK] You haul the heavy lever down. Chains rattle inside the
 walls, and the iron grate in front of the vault rises.
-
+==========
 Place: Vault | Deaths: 2
-[MENU]
+Inventory: Oil lamp, Rusty key
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -265,12 +432,21 @@ Place: Vault | Deaths: 2
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 7
+
+
+
 [HINT] You cannot work the vault yet. The grate must be up,
 and you need both numbers before you try a code.
-
+==========
 Place: Vault | Deaths: 2
-[MENU]
+Inventory: Oil lamp, Rusty key
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -279,12 +455,21 @@ Place: Vault | Deaths: 2
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 2
+
+
+
 [OK] In the lamplight you read deep scratches in the wall:
 the number 5, cut over and over. Someone wanted it remembered.
-
+==========
 Place: Vault | Deaths: 2
-[MENU]
+Inventory: Oil lamp, Rusty key
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -293,20 +478,34 @@ Place: Vault | Deaths: 2
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 7
-[CODE] Enter the vault code:
-24
+
+
+
+[CODE] The panel has only two buttons. One looks like a 1, the other like a 0.
+It seems to have 4 slots.
+0101
+
+
+
 [DEAD]
+
 *** YOU DIED ***
+
 You entered the wrong code. The vault panel hissed, and the
 trap inside was released.
 Everything you found is lost. You wake up in the cellar again.
-Total deaths: 3
 [RESTART]
 You wake on the straw mattress. The cellar is dark again.
-
+==========
 Place: Cellar | Deaths: 3
-[MENU]
+Inventory: empty
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -315,12 +514,21 @@ Place: Cellar | Deaths: 3
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 7
+
+
+
 [HINT] You cannot work the vault yet. The grate must be up,
 and you need both numbers before you try a code.
-
+==========
 Place: Cellar | Deaths: 3
-[MENU]
+Inventory: empty
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -329,12 +537,21 @@ Place: Cellar | Deaths: 3
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 2
+
+
+
 [HINT] Your fingers find scratches in the stone, but it is
 too dark to read them. You need some light.
-
+==========
 Place: Cellar | Deaths: 3
-[MENU]
+Inventory: empty
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -343,12 +560,21 @@ Place: Cellar | Deaths: 3
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 1
+
+
+
 [OK] Under the damp straw your hand closes on an old oil lamp.
 You light it, and a weak yellow glow fills the cellar.
-
+==========
 Place: Cellar | Deaths: 3
-[MENU]
+Inventory: Oil lamp
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -357,12 +583,21 @@ Place: Cellar | Deaths: 3
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 2
+
+
+
 [OK] In the lamplight you read deep scratches in the wall:
 the number 5, cut over and over. Someone wanted it remembered.
-
+==========
 Place: Cellar | Deaths: 3
-[MENU]
+Inventory: Oil lamp
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -371,12 +606,21 @@ Place: Cellar | Deaths: 3
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 3
+
+
+
 [OK] You work the stone free. The lamp shows an iron trap
 in the gap, and behind it a rusty key. You lift the key out.
-
+==========
 Place: Cellar | Deaths: 3
-[MENU]
+Inventory: Oil lamp, Rusty key
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -385,12 +629,21 @@ Place: Cellar | Deaths: 3
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 4
+
+
+
 [OK] The rusty key turns with a screech. The cell door
 swings open onto a narrow corridor.
-
+==========
 Place: Corridor | Deaths: 3
-[MENU]
+Inventory: Oil lamp, Rusty key
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -399,13 +652,21 @@ Place: Corridor | Deaths: 3
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 5
-[OK] A brass plaque in the corridor reads: THE SECOND NUMBER
-IS 3. SHIFT THE FIRST NUMBER LEFT BY TWO, THEN XOR IT
-WITH THE SECOND.
 
+
+
+[OK] A brass plaque in the corridor reads: THE SECOND NUMBER
+IS 3. XOR IT WITH THE FIRST.
+==========
 Place: Corridor | Deaths: 3
-[MENU]
+Inventory: Oil lamp, Rusty key
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -414,12 +675,21 @@ Place: Corridor | Deaths: 3
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 6
+
+
+
 [OK] You haul the heavy lever down. Chains rattle inside the
 walls, and the iron grate in front of the vault rises.
-
+==========
 Place: Vault | Deaths: 3
-[MENU]
+Inventory: Oil lamp, Rusty key
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -428,14 +698,27 @@ Place: Vault | Deaths: 3
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 7
-[CODE] Enter the vault code:
-23
+
+
+
+[CODE] The panel has only two buttons. One looks like a 1, the other like a 0.
+It seems to have 4 slots.
+0110
+
+
+
 [OK] The lock clicks and the vault door swings open. Inside
 lies a bronze token stamped with the shape of a gate.
-
+==========
 Place: Vault | Deaths: 3
-[MENU]
+Inventory: Oil lamp, Rusty key, Bronze token
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -444,12 +727,20 @@ Place: Vault | Deaths: 3
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 7
-[OK] The lock clicks and the vault door swings open. Inside
-lies a bronze token stamped with the shape of a gate.
 
+
+
+[HINT] The vault is empty. You already took the token. Check your pockets.
+==========
 Place: Vault | Deaths: 3
-[MENU]
+Inventory: Oil lamp, Rusty key, Bronze token
+
+[ACTIONS]
 1. Search the straw bed
 2. Read the wall markings
 3. Pry at the loose stone
@@ -458,7 +749,14 @@ Place: Vault | Deaths: 3
 6. Pull the lever
 7. Use the vault panel
 8. Open the exit gate
+
+
+
+==========
 > 8
+
+
+
 [OK] The token drops into the slot by the gate, and a bolt
 slides back somewhere in the stone.
 [WIN] deaths=3

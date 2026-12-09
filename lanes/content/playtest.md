@@ -20,7 +20,7 @@ If no computer is free, play it on paper. You run the game, the tester says a nu
 | Date | |
 | Did they escape? | yes / no |
 | Deaths before escaping | |
-| Did they work out the code 23 themselves? | yes / no |
+| Did they work out the code 0110 themselves? | yes / no |
 | Time taken | |
 | Where did they get stuck, and what did they try? | |
 | Which text confused them? (object, hint or success text) | |
@@ -28,7 +28,7 @@ If no computer is free, play it on paper. You run the game, the tester says a nu
 
 ## Pass
 
-It passes if they work out the code 23 from the plaque and the markings without help. Dying along the way is fine, because the three deaths are part of the design.
+It passes if they work out the code 0110 from the plaque and the markings without help. Dying along the way is fine, because the three deaths are part of the design.
 
 If it fails, note which text misled them, reword that string in `data.asm` (keep the `[OK]` / `[HINT]` prefixes), update the two clue lines in `lanes/content/table.expected` if you change a clue text, and run `make test-content`.
 

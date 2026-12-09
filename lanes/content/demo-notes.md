@@ -30,7 +30,7 @@ For the SUBMISSION demo. My part is about 2 minutes. Each member presents what t
 
 **Say:**
 - The clue numbers aren't typed into the text. `%defstr CLUE_A_TEXT CLUE_A_VALUE` turns the value 5 from `game.inc` into the string `"5"`, so the text and `check_code` can never disagree.
-- The plaque gives the rule in plain words: shift the first number left by two, then XOR with the second. 5 shl 2 = 20 (10100), and 20 xor 3 = 23 (10111).
+- The plaque gives the rule in plain words: XOR the second number with the first. 5 xor 3 = 6, and the vault panel only has 1 and 0 buttons with 4 slots, so the player keys 0110.
 
 ## 3. The screens (`screens.asm`)
 

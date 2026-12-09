@@ -20,6 +20,9 @@ segment .data
 intro_text      db "You wake on a pile of damp straw. The air smells of mould and", 10
                 db "old iron, and the dark is total. Somewhere above, a door slams", 10
                 db "and footsteps fade away. You are locked in the cellar.", 10, 10
+                db "From what you can make out, you're inside a jail cell like", 10
+                db "those you've seen in cartoons. There's light coming out of a", 10
+                db "gate on the other side of the bars. That could be the exit.", 10, 10
                 db "Feel your way around. Use things in the right order, and think", 10
                 db "before you reach into the dark: one wrong move here is fatal.", 0
 
@@ -66,8 +69,9 @@ show_intro:
 
 ; ============================================================
 ; show_death(reason)
-;   Prints the death screen: [DEAD], a title, what killed the
-;   player, and a line saying progress is lost.
+;   Prints the death screen: [DEAD], a title with a blank line
+;   above and below it, what killed the player, and a line
+;   saying progress is lost.
 ;   Args: [ebp+8] = reason, DEATH_DARK..DEATH_CODE (dword).
 ;         Any other value prints a generic death text.
 ;   Returns: nothing
@@ -80,8 +84,10 @@ show_death:
         mov     eax, dead_marker
         call    print_string
         call    print_nl
+        call    print_nl                ; one blank line above and below the title
         mov     eax, dead_title
         call    print_string
+        call    print_nl
         call    print_nl
 
         mov     eax, [ebp+8]            ; reason

@@ -1,37 +1,37 @@
-[MENU]
+[ACTIONS]
 [OK] Under the damp straw your hand closes on an old oil lamp.
-[MENU]
+[ACTIONS]
 [OK] In the lamplight you read deep scratches in the wall:
-[MENU]
+[ACTIONS]
 [OK] You work the stone free. The lamp shows an iron trap
-[MENU]
+[ACTIONS]
 [OK] The rusty key turns with a screech. The cell door
-[MENU]
+[ACTIONS]
 [OK] A brass plaque in the corridor reads: THE SECOND NUMBER
-[MENU]
+[ACTIONS]
 [OK] You haul the heavy lever down. Chains rattle inside the
-[MENU]
+[ACTIONS]
 [DEAD]
 [RESTART]
-[MENU]
+[ACTIONS]
 [HINT] Your fingers find scratches in the stone, but it is
-[MENU]
+[ACTIONS]
 [HINT] A lever sticks out of the corridor wall, beyond the
-[MENU]
+[ACTIONS]
 [OK] Under the damp straw your hand closes on an old oil lamp.
-[MENU]
+[ACTIONS]
 [OK] In the lamplight you read deep scratches in the wall:
-[MENU]
+[ACTIONS]
 [OK] You work the stone free. The lamp shows an iron trap
-[MENU]
+[ACTIONS]
 [OK] The rusty key turns with a screech. The cell door
-[MENU]
+[ACTIONS]
 [OK] A brass plaque in the corridor reads: THE SECOND NUMBER
-[MENU]
+[ACTIONS]
 [OK] You haul the heavy lever down. Chains rattle inside the
-[MENU]
-[CODE] Enter the vault code:
+[ACTIONS]
+[CODE] The panel has only two buttons. One looks like a 1, the other like a 0.
 [OK] The lock clicks and the vault door swings open. Inside
-[MENU]
+[ACTIONS]
 [OK] The token drops into the slot by the gate, and a bolt
 [WIN] deaths=1

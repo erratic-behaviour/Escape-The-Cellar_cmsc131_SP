@@ -63,10 +63,10 @@ hint_door       db "[HINT] The cell door is locked. Its keyhole is as rusty", 10
 ; ---- 5. Wall plaque (shows clue B and the rule) ------------
 nm_plaque       db "Read the wall plaque", 0
 ok_plaque       db "[OK] A brass plaque in the corridor reads: THE SECOND NUMBER", 10
-                db "IS ", CLUE_B_TEXT, ". SHIFT THE FIRST NUMBER LEFT BY TWO, THEN XOR IT", 10
-                db "WITH THE SECOND.", 0
+                db "IS ", CLUE_B_TEXT, ". XOR IT WITH THE FIRST.", 0
 hint_plaque     db "[HINT] Through the bars you can see a plaque on the corridor", 10
-                db "wall, but it is out of reach.", 0
+                db "wall. If only you could get past this cell door to take a", 10
+                db "better look at the markings.", 0
 
 ; ---- 6. Lever ----------------------------------------------
 nm_lever        db "Pull the lever", 0
@@ -106,4 +106,27 @@ object_table_end:
 ; The build fails if a row is added, dropped or the wrong size.
 %if (object_table_end - object_table) != OBJ_COUNT * REC_SIZE
   %error "object_table must be OBJ_COUNT records of REC_SIZE bytes"
+%endif
+
+; ---- repeat lines ------------------------------------------
+; use_object prints one of these instead of doing an object
+; again once it has granted everything it grants. One line each,
+; so the [HINT] marker line is the whole text.
+again_bed       db "[HINT] You've already searched the straw bed. Are you okay?", 0
+again_markings  db "[HINT] Still ", CLUE_A_TEXT, ". The scratches haven't changed since you last looked.", 0
+again_stone     db "[HINT] The gap behind the stone is empty now. Keep your hand out of it.", 0
+again_door      db "[HINT] The cell door is already open. You walk through it twice for fun.", 0
+again_plaque    db "[HINT] The plaque says what it said before. Brass rarely changes its mind.", 0
+again_lever     db "[HINT] The lever is already down. You tug it anyway. It is very down.", 0
+again_vault     db "[HINT] The vault is empty. You already took the token. Check your pockets.", 0
+
+; Same row order as object_table. The gate grants nothing and
+; ends the game, so it can never repeat.
+        global  repeat_texts
+        align   4
+repeat_texts:
+        dd      again_bed, again_markings, again_stone, again_door
+        dd      again_plaque, again_lever, again_vault, 0
+%if ($ - repeat_texts) != OBJ_COUNT * 4
+  %error "repeat_texts must have OBJ_COUNT entries"
 %endif

@@ -31,6 +31,9 @@ SPARE_FLAG       equ (1 << SPARE_BIT)
 ; ------------------------------------------------------------
 INPUT_BUF_SIZE   equ 32
 
+; Blank lines after each input and before the closing ========== rule
+GAP_LINES        equ 3
+
 ; ------------------------------------------------------------
 ; Interactive objects (index into the object table, 0-based)
 ; Menu choices are one-based.
@@ -72,6 +75,11 @@ DEATH_GATE       equ 2
 DEATH_CODE       equ 3
 
 ; Combination-lock clues used by both the story text and the code check.
+; The vault code is CLUE_A_VALUE xor CLUE_B_VALUE, keyed in binary
+; on a panel with CODE_SLOTS slots.
 %define CLUE_A_VALUE 5
 %define CLUE_B_VALUE 3
-%define COMBO_SHIFT  2
+%define CODE_SLOTS   4
+%if (CLUE_A_VALUE ^ CLUE_B_VALUE) >= (1 << CODE_SLOTS)
+  %error "the vault code must fit in CODE_SLOTS binary digits"
+%endif

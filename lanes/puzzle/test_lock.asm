@@ -14,7 +14,8 @@
 
 segment .text
 _asm_main:
-        expect_code 23, 1
+        expect_code 6, 1                ; 5 xor 3
+        expect_code 23, 0               ; the old shl-then-xor answer
         expect_code 22, 0
         expect_code 0, 0
         expect_code 5, 0
@@ -30,7 +31,7 @@ _asm_main:
         expect  byte [flags], 0x72
         expect  dword [die_reason], 0
 
-        expect_object OBJ_VAULT_PANEL, OUT_OK   ; leave the next input unread
+        expect_object OBJ_VAULT_PANEL, OUT_HINT ; repeat: no code prompt, next input unread
         expect  byte [flags], 0x72
         expect  dword [die_reason], 0
 

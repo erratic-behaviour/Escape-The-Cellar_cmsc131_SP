@@ -1,7 +1,7 @@
 ; Isolated substitutes for the engine's flags, death handler, and object table.
 %include "game.inc"
 
-global flags, die, die_reason, object_table
+global flags, die, die_reason, object_table, repeat_texts
 
 segment .data
         align   16
@@ -14,6 +14,7 @@ die_reason:
 name_%1: db %2, 0
 ok_%1:   db "[OK] ", %2, 0
 hint_%1: db "[HINT] ", %2, 0
+again_%1: db "[HINT] Again ", %2, 0
 %endmacro
 
         object_text bed,      "Bed"
@@ -40,6 +41,10 @@ object_table:
         object_row lever,    0x08, 0x20, TYPE_NORMAL, 0
         object_row vault,    0x32, 0x40, TYPE_LOCK,   0
         object_row gate,     0x40, 0x00, TYPE_EXIT,   1
+
+repeat_texts:
+        dd      again_bed, again_markings, again_stone, again_door
+        dd      again_plaque, again_lever, again_vault, 0
 
 segment .text
 die:

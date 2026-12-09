@@ -22,6 +22,10 @@ _asm_main:
         expect  byte [flags], 0x1F
         expect_object OBJ_LEVER, OUT_OK
         expect  byte [flags], 0x3F
+        expect_object OBJ_BED, OUT_HINT         ; repeats change nothing
+        expect_object OBJ_LOOSE_STONE, OUT_HINT ; and a repeat never kills
+        expect  byte [flags], 0x3F
+        expect  dword [die_reason], 0
         mov     byte [flags], TOKEN_FLAG
         expect_object OBJ_EXIT_GATE, OUT_WIN
         expect  byte [flags], TOKEN_FLAG
