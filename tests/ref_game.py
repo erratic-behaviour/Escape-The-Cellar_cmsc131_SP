@@ -19,7 +19,9 @@ CLUE_B, GRATE_OPEN, TOKEN = 0x10, 0x20, 0x40
 NORMAL, LOCK, EXIT = 0, 1, 2
 CLUE_A_VALUE = 5
 CLUE_B_VALUE = 3
-CODE = (CLUE_A_VALUE << 2) ^ CLUE_B_VALUE
+CODE = CLUE_A_VALUE ^ CLUE_B_VALUE   # keyed in binary on a 4-slot panel
+CODE_PROMPT = "[CODE] The panel has only two buttons. One looks like a 1, the other like a 0."
+BAD_CODE = "[HINT] Only the 1 and 0 buttons work, and there are only 4 slots."
 
 # menu number -> (req, grant, type, danger, ok line, hint line)
 TABLE = {
@@ -49,6 +51,18 @@ TABLE = {
         "[HINT] The exit gate has an empty slot the size of a coin."),
 }
 
+# menu number -> line printed instead of using the object again once it
+# has granted everything it grants (repeat_texts in data.asm)
+REPEAT = {
+    1: "[HINT] You've already searched the straw bed. Are you okay?",
+    2: f"[HINT] Still {CLUE_A_VALUE}. The scratches haven't changed since you last looked.",
+    3: "[HINT] The gap behind the stone is empty now. Keep your hand out of it.",
+    4: "[HINT] The cell door is already open. You walk through it twice for fun.",
+    5: "[HINT] The plaque says what it said before. Brass rarely changes its mind.",
+    6: "[HINT] The lever is already down. You tug it anyway. It is very down.",
+    7: "[HINT] The vault is empty. You already took the token. Check your pockets.",
+}
+
 
 def read():
     """Next line as an int, None if not an int; exit 0 at end of input."""
@@ -59,6 +73,17 @@ def read():
         return int(line.strip())
     except ValueError:
         return None
+
+
+def read_code():
+    """Prompt until a 1-4 digit binary code is typed; return its value."""
+    while True:
+        print(CODE_PROMPT)
+        typed = read()
+        # like binary_code in puzzle.asm: the token as a number, digits 0/1
+        if typed is not None and 0 <= typed <= 1111 and set(str(typed)) <= set("01"):
+            return int(str(typed), 2)
+        print(BAD_CODE)
 
 
 flags = deaths = 0
@@ -73,16 +98,17 @@ def die():
 
 
 while True:
-    print("[MENU]")
+    print("[ACTIONS]")
     choice = read()
     while choice not in TABLE:
         print("[BAD]")
         choice = read()
     req, grant, kind, danger, ok, hint = TABLE[choice]
-    if flags & req == req:
+    if grant and flags & grant == grant:
+        print(REPEAT[choice])
+    elif flags & req == req:
         if kind == LOCK:
-            print("[CODE] Enter the vault code:")
-            if read() != CODE:
+            if read_code() != CODE:
                 die()
                 continue
         print(ok)

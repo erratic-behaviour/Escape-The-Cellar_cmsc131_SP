@@ -3,12 +3,21 @@
 %include "asm_io.inc"
 %include "game.inc"
 
-extern  flags, die
+extern  flags, die, object_table, repeat_texts
 global  check_prereq, grant_flags, clear_flag, use_object, check_code
 
+%defstr SLOTS_TEXT CODE_SLOTS
+
+; Largest typed number that fits the panel: CODE_SLOTS ones (1111)
+%assign MAX_TYPED 0
+%rep CODE_SLOTS
+  %assign MAX_TYPED MAX_TYPED * 10 + 1
+%endrep
+
 segment .data
-combo_prompt    db "[CODE] Enter the vault code:", 0
-invalid_code    db "[HINT] Enter the code as a whole number.", 0
+combo_prompt    db "[CODE] The panel has only two buttons. One looks like a 1, the other like a 0.", 10
+                db "It seems to have ", SLOTS_TEXT, " slots.", 0
+invalid_code    db "[HINT] Only the 1 and 0 buttons work, and there are only ", SLOTS_TEXT, " slots.", 0
 missing_code    db "[HINT] No vault code was entered.", 0
 
 segment .text
@@ -45,12 +54,11 @@ clear_flag:
         leave
         ret
 
-; check_code(typed): return EAX = 1 if the dword matches the vault code,
-; or 0 otherwise. Preserves EBX/ESI/EDI/EBP.
+; check_code(code): return EAX = 1 if the dword equals
+; CLUE_A_VALUE xor CLUE_B_VALUE, or 0 otherwise. Preserves EBX/ESI/EDI/EBP.
 check_code:
         enter   0, 0
         mov     eax, CLUE_A_VALUE
-        shl     eax, COMBO_SHIFT
         xor     eax, CLUE_B_VALUE
         cmp     eax, [ebp+8]
         sete    al
@@ -58,16 +66,70 @@ check_code:
         leave
         ret
 
-; use_object(rec): [ebp+8] points to a 16-byte object record.
-; Returns OUT_OK after granting flags, OUT_HINT after printing a hint,
+; binary_code(typed): read the decimal digits of typed as the binary
+; digits keyed on the panel. Returns EAX = their value, or -1 unless typed
+; is 0..MAX_TYPED and every digit is 0 or 1 (at most CODE_SLOTS digits).
+; shortcut: typed arrives as a decimal number, so leading zeros are gone
+; and "110" counts as "0110"; read the raw token to make all 4 slots required.
+; Preserves EBX/ESI/EDI/EBP.
+binary_code:
+        enter   0, 0
+        push    ebx
+        push    esi
+
+        mov     eax, [ebp+8]
+        cmp     eax, MAX_TYPED          ; unsigned: also rejects negatives
+        ja      .bad
+        xor     ebx, ebx                ; value so far
+        mov     ecx, 1                  ; weight of the next binary digit
+        mov     esi, 10
+.next:
+        test    eax, eax
+        jz      .done
+        xor     edx, edx
+        div     esi                     ; EDX = lowest decimal digit
+        cmp     edx, 1
+        ja      .bad
+        imul    edx, ecx                ; 0 or the digit's weight
+        add     ebx, edx
+        shl     ecx, 1
+        jmp     .next
+.done:
+        mov     eax, ebx
+        jmp     .out
+.bad:
+        mov     eax, -1
+.out:
+        pop     esi
+        pop     ebx
+        leave
+        ret
+
+; use_object(rec): [ebp+8] points to a 16-byte object record in object_table.
+; Returns OUT_OK after granting flags, OUT_HINT after printing a hint or the
+; object's repeat line (it already granted everything it grants),
 ; OUT_DEATH after calling die(reason), or OUT_WIN after printing gate success.
-; A hint and victory leave flags alone. Preserves EBX/ESI/EDI/EBP.
+; A hint, a repeat and victory leave flags alone. Preserves EBX/ESI/EDI/EBP.
 use_object:
         enter   0, 0
         push    ebx
         sub     esp, 4                  ; reuse one frame slot for cdecl arguments
         mov     ebx, [ebp+8]
 
+        mov     al, [ebx + OBJ_GRANT]
+        test    al, al
+        jz      .not_repeat             ; the gate grants nothing
+        mov     ah, [flags]
+        and     ah, al
+        cmp     ah, al
+        jne     .not_repeat
+        mov     eax, ebx                ; repeat_texts is indexed like object_table
+        sub     eax, object_table
+        shr     eax, REC_SHIFT - 2      ; record offset / 16 * 4
+        mov     eax, [repeat_texts + eax]
+        jmp     .hint
+
+.not_repeat:
         movzx   eax, byte [ebx + OBJ_REQ]
         mov     [esp], eax
         call    check_prereq
@@ -76,8 +138,6 @@ use_object:
 
         cmp     byte [ebx + OBJ_TYPE], TYPE_LOCK
         jne     .success
-        test    byte [flags], TOKEN_FLAG
-        jnz     .success                ; the player already opened the vault
 .prompt_code:
         mov     eax, combo_prompt
         call    print_string
@@ -85,7 +145,15 @@ use_object:
         call    read_int_checked
         test    edx, edx
         js      .no_code
+%rep GAP_LINES                          ; space after the typed code
+        call    print_nl
+%endrep
+        test    edx, edx
         jz      .invalid_code
+        mov     [esp], eax
+        call    binary_code
+        cmp     eax, -1
+        je      .invalid_code
         mov     [esp], eax
         call    check_code
         test    eax, eax

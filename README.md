@@ -72,7 +72,7 @@ With both clues and the open grate, the vault asks for the code.
 
 ### Victory
 
-Code `23` opens the vault and grants the token. The exit gate then leads to victory with `[WIN] deaths=1`.
+Code `0110` (5 XOR 3, keyed in binary) opens the vault and grants the token. The exit gate then leads to victory with `[WIN] deaths=1`.
 
 ![Vault success and victory output showing one recorded death](slides/screenshots/04-victory.png)
 

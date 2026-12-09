@@ -104,7 +104,7 @@ After finding the lamp, either the wall markings or the loose stone can come fir
                                    |                  |       |
                                    +------------------+-------+
                                                       |
-                                        7 Vault panel + code 23
+                                        7 Vault panel + code 0110
                                                       |
                                                     TOKEN
                                                       |
@@ -113,9 +113,9 @@ After finding the lamp, either the wall markings or the loose stone can come fir
                                                     Victory
 ```
 
-The three inputs to the vault are required together; the drawing shows dependencies, not a mandatory order for independent actions. Reusing an object with satisfied requirements is harmless. A solved vault does not ask for the code again.
+The three inputs to the vault are required together; the drawing shows dependencies, not a mandatory order for independent actions. An object that has already granted all its flags cannot be used again: `use_object` prints its line from `repeat_texts` in `data.asm` (a `[HINT]` line), returns `OUT_HINT` and changes nothing, so a solved vault does not ask for the code again and a solved stone cannot kill.
 
-The code calculation uses the shared constants `CLUE_A_VALUE = 5`, `CLUE_B_VALUE = 3` and `COMBO_SHIFT = 2`: `5 << 2 = 20` (`10100`), then `10100 XOR 00011 = 10111` (`23`). The clue digits in `data.asm` are generated from those constants with `%defstr`. The full winning input is `1 2 3 4 5 6 7 23 8`; see [the walkthrough](docs/walkthrough.md) for the solution steps.
+The code calculation uses the shared constants `CLUE_A_VALUE = 5` and `CLUE_B_VALUE = 3`: `0101 XOR 0011 = 0110` (`6`). The player keys it in binary on a panel with `CODE_SLOTS = 4` slots; `game.inc` fails the build if the code does not fit. The clue digits in `data.asm` are generated from those constants with `%defstr`. The full winning input is `1 2 3 4 5 6 7 0110 8`; see [the walkthrough](docs/walkthrough.md) for the solution steps.
 
 ## Calling convention and routine contracts
 
@@ -128,9 +128,10 @@ The contracts below describe the current source. They are not a claim of a separ
 | Routine | Inputs | Outputs and effects | Preserved registers |
 | --- | --- | --- | --- |
 | `asm_main()` | None; called by the C driver | Initializes the run, plays until victory or menu EOF, returns `EAX = 0` | All general registers except EAX |
-| `print_status()` | None; reads flags and the death count | Prints accessible place and cumulative deaths; does not change game state | All general registers except EAX |
-| `print_menu()` | None; reads `object_table` | Prints `[MENU]` and all eight numbered names | All general registers except EAX |
-| `read_choice()` | None; reads standard input | Returns `EAX = 1..8`, or 0 at EOF; prints `[BAD]` and retries for invalid tokens or choices | EBX, ESI, EDI, EBP |
+| `print_status()` | None; reads flags and the death count | Prints a `==========` rule, the accessible place with cumulative deaths, the inventory and a blank line; does not change game state | All general registers except EAX |
+| `print_inventory()` | None; reads flags | Prints `Inventory:` and the held items (`Oil lamp`, `Rusty key`, `Bronze token`) separated by commas, or `empty` | All general registers except EAX |
+| `print_menu()` | None; reads `object_table` | Prints `[ACTIONS]`, all eight numbered names, three blank lines and the closing `==========` rule | All general registers except EAX |
+| `read_choice()` | None; reads standard input | Returns `EAX = 1..8`, or 0 at EOF; prints `GAP_LINES` (3) blank lines after each token, and `[BAD]` and a retry for invalid tokens or choices | EBX, ESI, EDI, EBP |
 | `lookup_object(choice)` | One dword menu number | Returns the record address in EAX, or 0 outside `1..8`; performs a bound check before shifting | EBX, ESI, EDI, EBP |
 | `remember_choice(record)` | Address of a valid object record | Copies at most 31 name bytes into `input_buf` and writes a zero terminator; no return value | EBX, ESI, EDI, EBP |
 | `read_int_checked()` | None; consumes a token from standard input | `EDX = 1` and signed 32-bit value in EAX on success; `EDX = 0` for an invalid token or overflow; `EDX = -1` at EOF. Redirected tokens are echoed | EBX, ESI, EDI, EBP |
@@ -140,7 +141,7 @@ The contracts below describe the current source. They are not a claim of a separ
 | Routine | Inputs | Outputs and effects | Preserved registers |
 | --- | --- | --- | --- |
 | `restart_game()` | None | Clears all 49 resettable bytes using `cld` + `rep stosb`; keeps `death_count`; prints nothing; returns with DF clear | EBX, ESI, EDI, EBP |
-| `die(reason)` | One dword reason: 1 dark stone, 2 gate without token, 3 wrong code | Calls `show_death` before incrementing the count; prints the new count, resets state, prints `[RESTART]` and wake-up text, then returns; DF is clear | EBX, ESI, EDI, EBP |
+| `die(reason)` | One dword reason: 1 dark stone, 2 gate without token, 3 wrong code | Calls `show_death` before incrementing the count; resets state, prints `[RESTART]` and wake-up text, then returns; DF is clear | EBX, ESI, EDI, EBP |
 | `get_deaths()` | None | Returns `death_count` in EAX without changing state or flags | All other general registers |
 
 ### Screens (`screens.asm`)
@@ -162,18 +163,19 @@ The routines in [puzzle.asm](puzzle.asm) take one cdecl dword argument and prese
 | `check_prereq(required)` | Returns `1` in `EAX` if all required bits are set, including when `required` is `0`, or `0` otherwise. |
 | `grant_flags(mask)` | Sets the selected bits in `flags` with `or`. |
 | `clear_flag(mask)` | Clears the selected bits in `flags` with `not` and `and`. |
-| `use_object(rec)` | Prints the record's `[OK]` text and grants its flags on `OUT_OK`. An unmet safe prerequisite prints `[HINT]` and returns `OUT_HINT`. A fatal failure calls `die(reason)` and returns `OUT_DEATH`. A successful gate prints `[OK]` and returns `OUT_WIN` without granting flags. |
-| `check_code(typed)` | Returns `1` in `EAX` if the signed integer equals the result of `(CLUE_A_VALUE shl 2) xor CLUE_B_VALUE`, or `0` otherwise. |
+| `use_object(rec)` | Prints the record's `[OK]` text and grants its flags on `OUT_OK`. If its flags are all granted already, prints its `repeat_texts` line and returns `OUT_HINT` without prompting or dying. An unmet safe prerequisite prints `[HINT]` and returns `OUT_HINT`. A fatal failure calls `die(reason)` and returns `OUT_DEATH`. A successful gate prints `[OK]` and returns `OUT_WIN` without granting flags. |
+| `binary_code(typed)` | Reads the decimal digits of the typed number as binary digits and returns their value, or `-1` unless it is `0..1111` with only 0s and 1s. Leading zeros are lost, so `110` counts as `0110`. |
+| `check_code(code)` | Returns `1` in `EAX` if the value equals `CLUE_A_VALUE xor CLUE_B_VALUE`, or `0` otherwise. |
 
 The outcome values are `OUT_OK = 0`, `OUT_HINT = 1`, `OUT_DEATH = 2` and `OUT_WIN = 3`. Fatal outcomes call `die` before returning. `grant_flags` and `clear_flag` have no return value; other flags remain unchanged. `check_prereq` and `check_code` read state or constants without changing the flags byte. `clear_flag` is exercised by lane tests and is not called on the normal winning route.
 
-The wall markings give `A = 5`. The plaque gives `B = 3` and tells the player to shift `A` left by two bits and XOR the result with `B`. Once all prerequisites are met, the unsolved panel prompts with `[CODE]`. `check_code` computes `(5 << 2) XOR 3 = 23` at runtime. A match grants `TOKEN_FLAG`. A wrong numeric code calls `die(DEATH_CODE)`. Reusing the solved panel prints its success text immediately.
+The wall markings give `A = 5`. The plaque gives `B = 3` and tells the player to XOR it with `A`. Once all prerequisites are met, the unsolved panel prompts with `[CODE]` and explains its two buttons (1 and 0) and 4 slots. `binary_code` turns the typed digits into a value and `check_code` compares it with `5 XOR 3 = 6` (`0110`) at runtime. A match grants `TOKEN_FLAG`. Anything that is not 1 to 4 binary digits prints a `[HINT]` and asks again. A wrong binary code calls `die(DEATH_CODE)`. Using the solved panel again prints its repeat line.
 
 ## Input and screens
 
 `read_int_checked()` consumes one whitespace-delimited decimal token. On success it returns the signed 32-bit value in `EAX` and `1` in `EDX`. Malformed input or overflow returns `0` in `EDX`. End-of-input returns `-1` in `EDX`. At the menu, malformed input or a choice outside `1` through `8` prints `[BAD]` and repeats the prompt. At the panel, malformed input prints a hint and repeats the code prompt. End-of-input at the panel returns `OUT_HINT`, and end-of-input at the menu exits the game.
 
-`show_intro()` runs once at startup. Each turn opens with a status line and a `[MENU]` heading. On death, `die(reason)` calls `show_death(reason)` to print `[DEAD]` and its cause, increments and displays the counter, clears the state and prints `[RESTART]`. A successful exit gate returns `OUT_WIN`. The engine passes `get_deaths()` to `show_victory`, which prints `[WIN] deaths=N` and the closing story.
+`show_intro()` runs once at startup. Each turn's screen sits between two `==========` rules: a status line, an inventory line, a blank line, the `[ACTIONS]` heading with the eight choices, and three blank lines. On death, `die(reason)` calls `show_death(reason)` to print `[DEAD]` and its cause, increments the counter, clears the state and prints `[RESTART]`. The new count appears on the next status line. A successful exit gate returns `OUT_WIN`. The engine passes `get_deaths()` to `show_victory`, which prints `[WIN] deaths=N` and the closing story.
 
 ## String routine contracts
 

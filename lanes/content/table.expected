@@ -12,5 +12,4 @@ clue A text:
 the number 5, cut over and over. Someone wanted it remembered.
 clue B text:
 [OK] A brass plaque in the corridor reads: THE SECOND NUMBER
-IS 3. SHIFT THE FIRST NUMBER LEFT BY TWO, THEN XOR IT
-WITH THE SECOND.
+IS 3. XOR IT WITH THE FIRST.

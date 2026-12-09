@@ -26,7 +26,7 @@ for f in "$dir"/*.input; do
     # $1 unquoted on purpose: PROGRAM may be a command with arguments
     $1 < "$f" > "$raw"
     status=$?
-    tr -d '\r' < "$raw" | grep -E '^\[(MENU|BAD|OK|HINT|CODE|DEAD|RESTART|WIN)\]' > "$tmp"
+    tr -d '\r' < "$raw" | grep -E '^\[(ACTIONS|BAD|OK|HINT|CODE|DEAD|RESTART|WIN)\]' > "$tmp"
     [ "$status" -eq 0 ] || echo "$name: program exited with status $status"
     if [ "$status" -eq 0 ] && [ -f "$out" ] && tr -d '\r' < "$out" | diff - "$tmp"; then
         echo "PASS $name"

@@ -46,7 +46,7 @@ mingw32-make SHELL=sh replay STDIN='< docs/demo.input'
 The full sequence is:
 
 ```text
-1 2 3 4 5 6 8 2 6 1 2 3 4 5 6 7 23 8
+1 2 3 4 5 6 8 2 6 1 2 3 4 5 6 7 0110 8
 ```
 
 The game prints the entire replay immediately. For a live explanation with pauses or for screenshots, use the interactive sequence below. Do not restart the program between death and victory: the same process must retain the death count.
@@ -64,11 +64,11 @@ Enter each number at the game prompt, pressing Enter after each number. These in
 | Stage | Inputs | What to show | Suggested narration |
 | --- | --- | --- | --- |
 | Earn progress | `1`, `2`, `3`, `4`, `5`, `6` | Lamp, clue A, key, open door, clue B and open grate; status reaches Vault | "The flags record everything earned so far. Each object's required mask decides whether it can work." |
-| Deliberate death | `8` | `[DEAD]`, the gate/alarm cause, `Total deaths: 1`, `[RESTART]`, then Cellar status | "We reached the grate, but have no token. The gate is dangerous, so use_object calls die with reason 2." |
+| Deliberate death | `8` | `[DEAD]`, the gate/alarm cause, `[RESTART]`, then Cellar status | "We reached the grate, but have no token. The gate is dangerous, so use_object calls die with reason 2." |
 | Prove the lamp was cleared | `2` | `[HINT]` explaining that the markings are too dark | "The markings worked before death. They now give a hint because the lamp flag was cleared." |
 | Prove the door was cleared | `6` | `[HINT]` explaining that the lever is out of reach | "The open-door flag is gone too. The counter is still one because it lives outside the reset block." |
 | Rebuild progress | `1`, `2`, `3`, `4`, `5`, `6` | The clues show 5 and 3 again | "Independent steps can swap, but the vault needs the open grate and both clues together." |
-| Open the vault | `7`, pause, then `23` | `[CODE]` prompt, then vault success | "Five shifted left by two is twenty. XOR with three gives twenty-three. check_code computes this at runtime." |
+| Open the vault | `7`, pause, then `0110` | `[CODE]` prompt with the two-button, 4-slot hint, then vault success | "Five XOR three is six. The panel only has 1 and 0 buttons, so we key six in binary: 0110. check_code computes 5 XOR 3 at runtime." |
 | Escape | `8` | Gate success and `[WIN] deaths=1` | "The token unlocks the gate. The program exits normally and shows the one death from this same run." |
 
 `0` is invalid input, not Quit. If the demo goes off track, finish or stop the run and start again from the first stage. End-of-input at the menu exits cleanly. Never describe a fresh process's zero counter as proof that the death counter survived a restart.
@@ -91,10 +91,10 @@ Create `slides/screenshots/` for the PNG files. Use the interactive run above so
 
 | Filename | Pause after | Capture must include | Use in presentation |
 | --- | --- | --- | --- |
-| `01-gate-death.png` | First `8`, before entering the next `2` | `[DEAD]`, gate/alarm reason, `Total deaths: 1`, `[RESTART]`, and fresh Cellar status if it fits | Slide 12 or an added evidence slide |
+| `01-gate-death.png` | First `8`, before entering the next `2` | `[DEAD]`, gate/alarm reason, `[RESTART]`, and fresh Cellar status if it fits | Slide 12 or an added evidence slide |
 | `02-cleared-progress.png` | The following `2`; optionally also capture after `6` | The dark-markings `[HINT]` and `Deaths: 1`; keep the preceding restart in view when practical | Slide 14, alongside the death capture |
-| `03-vault-prompt.png` | After replaying `1` through `6`, enter `7` and pause before `23` | `[CODE] Enter the vault code:` and the current turn; capture clue outputs separately if they have scrolled away | Slide 6 or an added evidence slide |
-| `04-victory.png` | After `23`, then final `8` | Gate success, `[WIN] deaths=1` and the closing story | Slide 14 or an added closing evidence slide |
+| `03-vault-prompt.png` | After replaying `1` through `6`, enter `7` and pause before `0110` | `[CODE]` panel prompt with the 1/0 buttons and 4 slots and the current turn; capture clue outputs separately if they have scrolled away | Slide 6 or an added evidence slide |
+| `04-victory.png` | After `0110`, then final `8` | Gate success, `[WIN] deaths=1` and the closing story | Slide 14 or an added closing evidence slide |
 | `05-tests.png` (optional) | After running the eight scenarios | All scenario PASS lines and `8 passed, 0 failed` | Slide 13 |
 
 If text scrolls off-screen, scroll back before snipping. Keep the death cause and restart marker together instead of shrinking the text until it is unreadable. Two readable images are better than one tiny full transcript. A screenshot of a hint proves a gameplay consequence, while lane tests provide byte-level reset evidence.

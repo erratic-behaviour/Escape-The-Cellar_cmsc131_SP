@@ -14,13 +14,13 @@ Type each number at the `>` prompt.
 | 4 | `4` | Cell door | key | the door opens to the corridor |
 | 5 | `5` | Wall plaque | open door | clue B = 3 and the rule |
 | 6 | `6` | Lever | open door | the vault grate rises |
-| 7 | `7`, then `23` | Vault panel | open grate, clue A, clue B | the exit token |
+| 7 | `7`, then `0110` | Vault panel | open grate, clue A, clue B | the exit token |
 | 8 | `8` | Exit gate | token | you escape |
 
 The full input is:
 
 ```
-1 2 3 4 5 6 7 23 8
+1 2 3 4 5 6 7 0110 8
 ```
 
 Each object checks what you already have, not what you did last, so some steps can swap:
@@ -28,7 +28,7 @@ Each object checks what you already have, not what you did last, so some steps c
 - Steps 2 and 3 can go in either order, because the markings and the stone both need only the lamp.
 - Steps 5 and 6 can also go in either order, because the plaque and the lever both need only the open door.
 
-Using an object again after it has worked is harmless. It shows its success text again.
+Using an object again after it has worked does nothing. The game prints a short `[HINT]` remark instead, such as "You've already searched the straw bed. Are you okay?"
 
 ## The three deaths
 
@@ -42,32 +42,25 @@ Every death shows a death screen and then restarts the game at the first menu. Y
 
 ## The combination lock
 
-The wall markings give **A = 5**. The plaque gives **B = 3** and the rule: shift the first number left by two, then XOR it with the second.
+The wall markings give **A = 5**. The plaque gives **B = 3** and the rule: XOR it with the first number.
 
-1. **Shift left by two (`shl`).** Shifting left moves every bit two places to the left and fills the right with zeros, which multiplies the number by 4.
+**XOR (`xor`)** compares two numbers bit by bit. A result bit is 1 when the two bits differ and 0 when they match.
 
-   ```
-   A         =  5  =  00101
-   A shl 2   = 20  =  10100
-   ```
+```
+      0101   (5)
+  xor 0011   (3)
+      ----
+      0110   (6)
+```
 
-2. **XOR with B (`xor`).** XOR compares the two numbers bit by bit. A result bit is 1 when the two bits differ and 0 when they match.
-
-   ```
-         10100   (20)
-     xor 00011   ( 3)
-         -----
-         10111   (23)
-   ```
-
-The code is **23**. At the vault panel, choose `7`, then type `23` at the code prompt.
+The panel has only two buttons, 1 and 0, and 4 slots, so you key the result in binary. At the vault panel, choose `7`, then type `0110`. Anything other than 1s and 0s, or more than 4 digits, gets a hint and another try; a wrong binary code springs the trap.
 
 ## Checked against the game
 
 This guide was replayed against the integrated game (`escape.exe` built from `main`), and every claim above holds:
 
-- `1 2 3 4 5 6 7 23 8` reaches the victory screen with `[WIN] deaths=0`.
-- `1 3 2 4 6 5 7 23 8` (steps 2/3 and 5/6 swapped) also wins, and so does repeating the bed and the door.
+- `1 2 3 4 5 6 7 0110 8` reaches the victory screen with `[WIN] deaths=0`.
+- `1 3 2 4 6 5 7 0110 8` (steps 2/3 and 5/6 swapped) also wins, and so does trying the bed and the door again (they only print a remark).
 - Each of the three deaths prints `[DEAD]`, then `[RESTART]`, and puts you back in the cellar with the death count raised by one.
 - Dying once and then playing the winning order ends with `[WIN] deaths=1`.
 
