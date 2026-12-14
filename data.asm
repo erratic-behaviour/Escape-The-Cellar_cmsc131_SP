@@ -15,7 +15,7 @@
 ;   +12     db    OBJ_REQ     flags needed before the object works
 ;   +13     db    OBJ_GRANT   flags granted when it works
 ;   +14     db    OBJ_TYPE    0 normal, 1 combination lock, 2 exit
-;   +15     db    OBJ_DANGER  1 = using it too early kills
+;   +15     db    OBJ_DANGER  1 = using it too early asks (hint text), then can kill
 ; ============================================================
 
 %include "asm_io.inc"
@@ -52,8 +52,8 @@ hint_markings   db "[HINT] Your fingers find scratches in the stone, but it is",
 nm_stone        db "Pry at the loose stone", 0
 ok_stone        db "[OK] You work the stone free. The lamp shows an iron trap", 10
                 db "in the gap, and behind it a rusty key. You lift the key out.", 0
-hint_stone      db "[HINT] One stone sticks out of the wall. The gap behind it", 10
-                db "is pitch black, and reaching in blind would be a mistake.", 0
+hint_stone      db "[HINT] Am I really going to put my hand inside a dark hole??!", 10
+                db "What if there's a flesh-eating thingamajig in there??", 0
 
 ; ---- 4. Cell door ------------------------------------------
 nm_door         db "Try the cell door", 0
@@ -88,8 +88,8 @@ hint_vault      db "[HINT] You cannot work the vault yet. The grate must be up,"
 nm_gate         db "Open the exit gate", 0
 ok_gate         db "[OK] The token drops into the slot by the gate, and a bolt", 10
                 db "slides back somewhere in the stone.", 0
-hint_gate       db "[HINT] The exit gate has an empty slot the size of a coin.", 10
-                db "Forcing the gate without it would raise the alarm.", 0
+hint_gate       db "[HINT] The exit gate has an empty slot the size of a coin. Am I", 10
+                db "really going to rattle a locked gate right under the guards' noses??", 0
 
 ; ---- the table (row order = menu numbers 1..8) -------------
 ;               name         ok           hint           req                         grant       type         danger

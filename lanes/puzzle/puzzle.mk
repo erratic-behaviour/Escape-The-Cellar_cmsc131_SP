@@ -16,9 +16,9 @@ test-puzzle1: $(PUZZLE_FLAGS)
 	@./$<
 	@echo PASS: Puzzle 1 flags
 
-test-puzzle2: $(PUZZLE_OBJECTS) $(PUZZLE_DIR)/objects.expected
+test-puzzle2: $(PUZZLE_OBJECTS) $(PUZZLE_DIR)/objects.input $(PUZZLE_DIR)/objects.expected
 	@out='$<.out'; trap 'rm -f "$$out"' 0; \
-	    ./$< > "$$out" && diff -u --strip-trailing-cr $(PUZZLE_DIR)/objects.expected "$$out"
+	    ./$< < $(PUZZLE_DIR)/objects.input > "$$out" && diff -u --strip-trailing-cr $(PUZZLE_DIR)/objects.expected "$$out"
 	@echo PASS: Puzzle 2 object outcomes
 
 test-puzzle3: $(PUZZLE_LOCK) $(PUZZLE_DIR)/lock.input $(PUZZLE_DIR)/lock.expected

@@ -196,6 +196,14 @@ Inventory: Oil lamp
 
 
 
+[HINT] The exit gate has an empty slot the size of a coin. Am I
+really going to rattle a locked gate right under the guards' noses??
+1. Do it anyway
+2. Back off
+> 1
+
+
+
 [DEAD]
 
 *** YOU DIED ***
@@ -246,6 +254,14 @@ Inventory: empty
 
 ==========
 > 3
+
+
+
+[HINT] Am I really going to put my hand inside a dark hole??!
+What if there's a flesh-eating thingamajig in there??
+1. Do it anyway
+2. Back off
+> 1
 
 
 

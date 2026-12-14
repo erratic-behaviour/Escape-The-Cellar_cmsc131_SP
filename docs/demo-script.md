@@ -46,7 +46,7 @@ mingw32-make SHELL=sh replay STDIN='< docs/demo.input'
 The full sequence is:
 
 ```text
-1 2 3 4 1 5 6 8 2 6 1 2 3 4 1 5 6 7 10111 8
+1 2 3 4 1 5 6 8 1 2 6 1 2 3 4 1 5 6 7 10111 8
 ```
 
 The game prints the entire replay immediately. For a live explanation with pauses or for screenshots, use the interactive sequence below. Do not restart the program between death and victory: the same process must retain the death count.
@@ -64,7 +64,7 @@ Enter each number at the game prompt, pressing Enter after each number. These in
 | Stage | Inputs | What to show | Suggested narration |
 | --- | --- | --- | --- |
 | Earn progress | `1`, `2`, `3`, `4`, `1` (lamp in the dark corridor), `5`, `6` | Lamp, clue A, key, open door, clue B and open grate; status reaches Vault | "The flags record everything earned so far. Each object's required mask decides whether it can work." |
-| Deliberate death | `8` | `[DEAD]`, the gate/alarm cause, `[RESTART]`, then Cellar status | "We reached the grate, but have no token. The gate is dangerous, so use_object calls die with reason 2." |
+| Deliberate death | `8`, then `1` (do it anyway) | `[DEAD]`, the gate/alarm cause, `[RESTART]`, then Cellar status | "We reached the grate, but have no token. The gate is dangerous, so use_object calls die with reason 2." |
 | Prove the lamp was cleared | `2` | `[HINT]` explaining that the markings are too dark | "The markings worked before death. They now give a hint because the lamp flag was cleared." |
 | Prove the door was cleared | `6` | `[HINT]` explaining that the lever is out of reach | "The open-door flag is gone too. The counter is still one because it lives outside the reset block." |
 | Rebuild progress | `1`, `2`, `3`, `4`, `1`, `5`, `6` | The clues show 5 and 3 again | "Independent steps can swap, but the vault needs the open grate and both clues together." |

@@ -43,7 +43,16 @@ Using an object again after it has worked does nothing. The game prints a short 
 
 ## The four deaths
 
-Most mistakes only print a hint. These four kill you:
+Most mistakes only print a hint. These four kill you. Before the first two, your character has doubts and asks:
+
+```
+[HINT] Am I really going to put my hand inside a dark hole??!
+What if there's a flesh-eating thingamajig in there??
+1. Do it anyway
+2. Back off
+```
+
+`2` backs off safely. `1` goes ahead.
 
 1. **Loose stone before the lamp.** You reach into the dark and a trap snaps shut. Use the bed first.
 2. **Exit gate before the token.** The alarm sounds and the guards arrive. Open the vault first.

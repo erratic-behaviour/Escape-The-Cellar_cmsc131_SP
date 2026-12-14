@@ -34,7 +34,7 @@ TABLE = {
         "[HINT] Your fingers find scratches in the stone, but it is"),
     3: (LAMP, KEY, NORMAL, 1,
         "[OK] You work the stone free. The lamp shows an iron trap",
-        "[HINT] One stone sticks out of the wall. The gap behind it"),
+        "[HINT] Am I really going to put my hand inside a dark hole??!"),
     4: (KEY, DOOR_OPEN, DOOR, 0,
         "[OK] The rusty key turns with a screech. The cell door",
         "[HINT] The cell door is locked. Its keyhole is as rusty"),
@@ -49,7 +49,7 @@ TABLE = {
         "[HINT] You cannot work the vault yet. The grate must be up,"),
     8: (TOKEN, 0, EXIT, 1,
         "[OK] The token drops into the slot by the gate, and a bolt",
-        "[HINT] The exit gate has an empty slot the size of a coin."),
+        "[HINT] The exit gate has an empty slot the size of a coin. Am I"),
 }
 
 # menu number -> line printed instead of using the object again once it
@@ -153,6 +153,15 @@ while True:
             sys.exit(0)
         flags |= grant
     elif danger:
-        die()
+        # the hint is the character's doubt: 1 do it anyway (die), 2 back off
+        print(hint)
+        sub = read(("[ACTIONS]",))
+        while sub not in (1, 2):
+            print("[BAD]")
+            sub = read(("[ACTIONS]",))
+        if sub == 1:
+            die()
+        else:
+            print("[HINT] You back off. Better safe than sorry.")
     else:
         print(hint)

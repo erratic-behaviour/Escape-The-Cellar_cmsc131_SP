@@ -25,14 +25,57 @@ dark_menu       db "[DARK] It's dark in here.", 10
                 db "1. Use the oil lamp", 10
                 db "2. Feel around the area", 10
                 db "3. Go back to the cell", 0
-dark_prompt     db "> ", 0
-dark_bad        db "[BAD]", 10, "Invalid choice. Pick 1 to 3.", 0
+choice_prompt   db "> ", 0
+choice_bad      db "[BAD]", 10, "Invalid choice. Pick 1 to ", 0
+choice_end      db ".", 0
+risk_menu       db "1. Do it anyway", 10
+                db "2. Back off", 0
+risk_back       db "[HINT] You back off. Better safe than sorry.", 0
 dark_lit        db "[OK] You hold up the oil lamp. Its light finds a brass plaque,", 10
                 db "a lever, a vault panel and, at the far end, the exit gate.", 0
 dark_back       db "[HINT] You step back into the cell and pull the door shut.", 10
                 db "Better not wander out there blind.", 0
 
 segment .text
+
+; ask_choice(text, max): print text and a "> " prompt, then read a number
+; 1..max; anything else prints [BAD] and asks again. Returns EAX = the
+; choice, or 0 at the end of input. Preserves EBX/ESI/EDI/EBP.
+ask_choice:
+        enter   0, 0
+.ask:
+        mov     eax, [ebp+8]
+        call    print_string
+        call    print_nl
+        mov     eax, choice_prompt
+        call    print_string
+        call    read_int_checked
+        test    edx, edx
+        js      .eof
+%rep GAP_LINES                          ; space after the typed choice
+        call    print_nl
+%endrep
+        test    edx, edx
+        jz      .bad
+        cmp     eax, 1
+        jl      .bad
+        cmp     eax, [ebp+12]
+        jle     .out
+.bad:
+        mov     eax, choice_bad
+        call    print_string
+        mov     eax, [ebp+12]
+        call    print_int
+        mov     eax, choice_end
+        call    print_string
+        call    print_nl
+        jmp     .ask
+.eof:
+        call    print_nl
+        xor     eax, eax
+.out:
+        leave
+        ret
 
 ; check_prereq(required): return EAX = 1 if every bit of required is set,
 ; including the empty mask, else 0. Reads one byte at flags.
@@ -123,7 +166,9 @@ binary_code:
 ; object's repeat line (it already granted everything it grants),
 ; OUT_DEATH after calling die(reason), or OUT_WIN after printing gate success.
 ; The door (TYPE_DOOR) prints its success text, then asks what to do in the
-; dark corridor; only the lamp choice grants its flag.
+; dark corridor; only the lamp choice grants its flag. A dangerous object
+; used too early prints its hint as a doubt and asks: 1 do it anyway
+; (die), 2 back off (OUT_HINT). End of input at either question: OUT_HINT.
 ; A hint, a repeat and victory leave flags alone. Preserves EBX/ESI/EDI/EBP.
 use_object:
         enter   0, 0
@@ -196,33 +241,18 @@ use_object:
         mov     eax, [ebx + OBJ_OK]
         call    print_string
         call    print_nl
-.dark_ask:
-        mov     eax, dark_menu
-        call    print_string
-        call    print_nl
-        mov     eax, dark_prompt
-        call    print_string
-        call    read_int_checked
-        test    edx, edx
-        js      .dark_eof
-%rep GAP_LINES                          ; space after the typed choice
-        call    print_nl
-%endrep
-        test    edx, edx
-        jz      .dark_bad
+        push    dword 3
+        push    dword dark_menu
+        call    ask_choice
+        add     esp, 8
+        test    eax, eax
+        jz      .back_to_menu           ; end of input: the main loop stops next
         cmp     eax, 1
         je      .dark_lamp
         cmp     eax, 2
         je      .dark_feel
-        cmp     eax, 3
-        jne     .dark_bad
         mov     eax, dark_back
         jmp     .hint
-.dark_bad:
-        mov     eax, dark_bad
-        call    print_string
-        call    print_nl
-        jmp     .dark_ask
 .dark_lamp:
         mov     eax, dark_lit
         call    print_string
@@ -235,9 +265,8 @@ use_object:
 .dark_feel:
         mov     eax, DEATH_FEEL
         jmp     .die
-.dark_eof:
-        call    print_nl
-        mov     eax, OUT_HINT           ; the main loop sees the end of input next
+.back_to_menu:
+        mov     eax, OUT_HINT
         jmp     .done
 
 .letter:
@@ -267,7 +296,21 @@ use_object:
         mov     eax, OUT_HINT
         jmp     .done
 
-.danger:
+.danger:                                ; the hint text is the character's doubt
+        mov     eax, [ebx + OBJ_HINT]
+        call    print_string
+        call    print_nl
+        push    dword 2
+        push    dword risk_menu
+        call    ask_choice
+        add     esp, 8
+        test    eax, eax
+        jz      .back_to_menu           ; end of input: the main loop stops next
+        cmp     eax, 1
+        je      .do_it
+        mov     eax, risk_back
+        jmp     .hint
+.do_it:
         mov     eax, DEATH_DARK
         cmp     byte [ebx + OBJ_TYPE], TYPE_EXIT
         jne     .die

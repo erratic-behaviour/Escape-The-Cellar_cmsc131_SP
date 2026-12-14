@@ -29,7 +29,7 @@ The menu and puzzle routines use the eight 16-byte records between `object_table
 | 12 | 1 | `OBJ_REQ` | Mask of flags that must all be set before use |
 | 13 | 1 | `OBJ_GRANT` | Mask of flags set on success |
 | 14 | 1 | `OBJ_TYPE` | `0` normal, `1` combination lock, `2` exit, `3` door (dark corridor menu) |
-| 15 | 1 | `OBJ_DANGER` | `0` shows a hint on missing requirements, `1` triggers death |
+| 15 | 1 | `OBJ_DANGER` | `0` shows a hint on missing requirements, `1` shows the hint as a doubt and asks: do it anyway (death) or back off |
 
 `REC_SIZE = 16`, `REC_SHIFT = 4` and `OBJ_COUNT = 8`. The first three fields are 32-bit pointers (`dd`); the last four fields are single bytes (`db`). The table is 128 bytes long. The `OBJ` macro emits each row, and a NASM `%if` / `%error` check rejects a size other than `OBJ_COUNT * REC_SIZE`.
 
@@ -165,7 +165,7 @@ The routines in [puzzle.asm](puzzle.asm) take one cdecl dword argument and prese
 | `check_prereq(required)` | Returns `1` in `EAX` if all required bits are set, including when `required` is `0`, or `0` otherwise. |
 | `grant_flags(mask)` | Sets the selected bits in `flags` with `or`. |
 | `clear_flag(mask)` | Clears the selected bits in `flags` with `not` and `and`. |
-| `use_object(rec)` | Prints the record's `[OK]` text and grants its flags on `OUT_OK`. If its flags are all granted already, prints its `repeat_texts` line and returns `OUT_HINT` without prompting or dying. An unmet safe prerequisite prints `[HINT]` and returns `OUT_HINT`. A fatal failure calls `die(reason)` and returns `OUT_DEATH`. A successful gate prints `[OK]` and returns `OUT_WIN` without granting flags. The cell door (`TYPE_DOOR`) prints its `[OK]` text and then the `[DARK]` corridor menu: `1` prints the lamp line and grants `DOOR_OPEN_FLAG` (`OUT_OK`), `2` calls `die(DEATH_FEEL)` (`OUT_DEATH`), `3` prints a `[HINT]` and grants nothing (`OUT_HINT`). Anything else prints `[BAD]` and asks again. |
+| `use_object(rec)` | Prints the record's `[OK]` text and grants its flags on `OUT_OK`. If its flags are all granted already, prints its `repeat_texts` line and returns `OUT_HINT` without prompting or dying. An unmet safe prerequisite prints `[HINT]` and returns `OUT_HINT`. A dangerous object (`OBJ_DANGER = 1`) with unmet requirements prints its hint text as a doubt and asks `1. Do it anyway` / `2. Back off`: `1` calls `die(reason)` and returns `OUT_DEATH`, `2` prints a `[HINT]` and returns `OUT_HINT`. Other fatal failures also call `die(reason)` and return `OUT_DEATH`. A successful gate prints `[OK]` and returns `OUT_WIN` without granting flags. The cell door (`TYPE_DOOR`) prints its `[OK]` text and then the `[DARK]` corridor menu: `1` prints the lamp line and grants `DOOR_OPEN_FLAG` (`OUT_OK`), `2` calls `die(DEATH_FEEL)` (`OUT_DEATH`), `3` prints a `[HINT]` and grants nothing (`OUT_HINT`). Anything else prints `[BAD]` and asks again. |
 | `binary_code(typed)` | Reads the decimal digits of the typed number as binary digits and returns their value, or `-1` unless it is `0..11111` with only 0s and 1s. Leading zeros are lost, so `010111` counts as `10111`. |
 | `check_code(code)` | Returns `1` in `EAX` if the value equals `(CLUE_A_VALUE shl COMBO_SHIFT) xor CLUE_B_VALUE`, or `0` otherwise. |
 

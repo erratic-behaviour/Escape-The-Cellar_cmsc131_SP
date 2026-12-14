@@ -41,8 +41,10 @@ _asm_main:
         too_early OBJ_CELL_DOOR, OUT_HINT, 0
         too_early OBJ_WALL_PLAQUE, OUT_HINT, 0
         too_early OBJ_LEVER, OUT_HINT, 0
-        too_early OBJ_LOOSE_STONE, OUT_DEATH, 1
-        too_early OBJ_EXIT_GATE, OUT_DEATH, 2
+        too_early OBJ_LOOSE_STONE, OUT_DEATH, 1 ; input 1: do it anyway
+        too_early OBJ_EXIT_GATE, OUT_DEATH, 2   ; input 1
+        too_early OBJ_LOOSE_STONE, OUT_HINT, 0  ; input 9 asks again, then 2: back off
+        too_early OBJ_EXIT_GATE, OUT_HINT, 0    ; input 2
 
         mov     byte [flags], SPARE_FLAG
         mov     dword [die_reason], 0
