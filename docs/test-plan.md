@@ -17,18 +17,19 @@ Every test except `open-grate` ends with a win. `open-grate` stops after the lev
 
 ## Scenarios
 
-The winning route is `1 2 3 4 5 6 7 0110 8`. "Then the win" in the table means that route.
+The winning route is `1 2 3 4 1 5 6 7 10111 8`. "Then the win" in the table means that route.
 
 | Test | Input | Key expected markers | Proves |
 | --- | --- | --- | --- |
-| `win` | `1 2 3 4 5 6 7 0110 8` | eight `[OK]` lines, `[CODE]` before the vault, `[WIN] deaths=0` | Obj 2, Obj 5, Obj 8: all 8 objects in a valid order, the code lock accepts 0110 |
+| `win` | `1 2 3 4 1 5 6 7 10111 8` | eight `[OK]` lines, `[CODE]` before the vault, `[WIN] deaths=0` | Obj 2, Obj 5, Obj 8: all 8 objects in a valid order, the code lock accepts 10111 |
 | `death1` | `3`, `2`, then the win | `[DEAD]`, `[RESTART]`, `[HINT]` for the markings, `[WIN] deaths=1` | Obj 6: the stone kills in the dark; after the restart the cellar is dark again |
-| `death2` | `1 2 3 4 5 6`, `8`, `2`, `6`, then the win | six `[OK]` lines, `[DEAD]`, `[RESTART]`, `[HINT]` for the markings and the lever, `[WIN] deaths=1` | Obj 6: the gate kills without the token; the lamp and the open door are gone after the restart |
-| `death3` | `1 2 3 4 5 6 7`, `22`, `7`, `2`, then the win | `[CODE]`, `[DEAD]`, `[RESTART]`, `[HINT]` for the vault and the markings, `[WIN] deaths=1` | Obj 5, Obj 6: a wrong code kills; the grate and the lamp are gone after the restart |
-| `death4` | `1 2 3 4 5 6 7`, `22`, `2`, `1 2 3 4 5 6 7`, `24`, `2`, then the win | two rounds of `[CODE]`, `[DEAD]`, `[RESTART]`, `[HINT]`, then `[WIN] deaths=2` | Obj 6, Obj 8: two wrong codes are two deaths; the counter survives both restarts |
-| `death5` | `3`, `2`, `1 2 3 4 5 6`, `8`, `2`, then the win | `[DEAD]`, `[RESTART]`, `[HINT]`, six `[OK]` lines, `[DEAD]`, `[RESTART]`, `[HINT]`, `[WIN] deaths=2` | Obj 6, Obj 8: two different deaths in one run, each followed by a clean restart |
+| `death2` | `1 2 3 4 1 5 6`, `8`, `2`, `6`, then the win | six `[OK]` lines, `[DEAD]`, `[RESTART]`, `[HINT]` for the markings and the lever, `[WIN] deaths=1` | Obj 6: the gate kills without the token; the lamp and the open door are gone after the restart |
+| `death3` | `1 2 3 4 1 5 6 7`, `10110`, `7`, `2`, then the win | `[CODE]`, `[DEAD]`, `[RESTART]`, `[HINT]` for the vault and the markings, `[WIN] deaths=1` | Obj 5, Obj 6: a wrong code kills; the grate and the lamp are gone after the restart |
+| `death4` | `1 2 3 4 1 5 6 7`, `10110`, `2`, `1 2 3 4 1 5 6 7`, `10101`, `2`, then the win | two rounds of `[CODE]`, `[DEAD]`, `[RESTART]`, `[HINT]`, then `[WIN] deaths=2` | Obj 6, Obj 8: two wrong codes are two deaths; the counter survives both restarts |
+| `death5` | `3`, `2`, `1 2 3 4 1 5 6`, `8`, `2`, then the win | `[DEAD]`, `[RESTART]`, `[HINT]`, six `[OK]` lines, `[DEAD]`, `[RESTART]`, `[HINT]`, `[WIN] deaths=2` | Obj 6, Obj 8: two different deaths in one run, each followed by a clean restart |
 | `hint` | `4 2 5 6 7`, then the win | five `[HINT]` lines and no `[DEAD]`, `[WIN] deaths=0` | Obj 6: the door, markings, plaque, lever and vault only hint when used too early |
-| `open-grate` | `1 2 3 4 5 6` | six `[OK]` lines | Obj 2: the route up to the open grate; the game stops cleanly at the end of its input |
+| `open-grate` | `1 2 3 4 1 5 6` | six `[OK]` lines | Obj 2: the route up to the open grate; the game stops cleanly at the end of its input |
+| `dark` | `1 2 3 4`, `3`, `4`, `9`, `2`, then the win with `B` at the first vault prompt | `[DARK]`, `[HINT]` for going back, `[BAD]`, `[DEAD]`, `[RESTART]`, the panel `[HINT]` for `B`, `[WIN] deaths=1` | the corridor menu: going back grants nothing, a bad choice asks again, feeling around kills; `B` leaves the vault panel without a code |
 
 Each `.expected` file has the full list of lines.
 

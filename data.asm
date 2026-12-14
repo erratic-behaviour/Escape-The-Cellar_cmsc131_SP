@@ -29,6 +29,7 @@
 ; ---- CONTRACT A: combination lock clues --------------------
 %defstr CLUE_A_TEXT CLUE_A_VALUE
 %defstr CLUE_B_TEXT CLUE_B_VALUE
+%defstr SHIFT_TEXT  COMBO_SHIFT
 
 segment .data
         global  object_table, object_table_end
@@ -42,7 +43,8 @@ hint_bed        db "[HINT] Only damp straw is left. Look around the cellar.", 0
 ; ---- 2. Wall markings (shows clue A) -----------------------
 nm_markings     db "Read the wall markings", 0
 ok_markings     db "[OK] In the lamplight you read deep scratches in the wall:", 10
-                db "the number ", CLUE_A_TEXT, ", cut over and over. Someone wanted it remembered.", 0
+                db "a ", CLUE_A_TEXT, " with what seems to be ", SHIFT_TEXT, " arrows above it, pointing left.", 10
+                db "Each arrow is half as long as the ", CLUE_A_TEXT, ". So, move it by ", SHIFT_TEXT, " to the left?", 0
 hint_markings   db "[HINT] Your fingers find scratches in the stone, but it is", 10
                 db "too dark to read them. You need some light.", 0
 
@@ -63,7 +65,7 @@ hint_door       db "[HINT] The cell door is locked. Its keyhole is as rusty", 10
 ; ---- 5. Wall plaque (shows clue B and the rule) ------------
 nm_plaque       db "Read the wall plaque", 0
 ok_plaque       db "[OK] A brass plaque in the corridor reads: THE SECOND NUMBER", 10
-                db "IS ", CLUE_B_TEXT, ". XOR IT WITH THE FIRST.", 0
+                db "IS ", CLUE_B_TEXT, ". XOR IT WITH THE FIRST, ONCE IT HAS MOVED.", 0
 hint_plaque     db "[HINT] Through the bars you can see a plaque on the corridor", 10
                 db "wall. If only you could get past this cell door to take a", 10
                 db "better look at the markings.", 0
@@ -96,7 +98,7 @@ object_table:
         OBJ     nm_bed,      ok_bed,      hint_bed,      0,                                       LAMP_FLAG,       TYPE_NORMAL, 0
         OBJ     nm_markings, ok_markings, hint_markings, LAMP_FLAG,                               CLUE_A_FLAG,     TYPE_NORMAL, 0
         OBJ     nm_stone,    ok_stone,    hint_stone,    LAMP_FLAG,                               KEY_FLAG,        TYPE_NORMAL, 1
-        OBJ     nm_door,     ok_door,     hint_door,     KEY_FLAG,                                DOOR_OPEN_FLAG,  TYPE_NORMAL, 0
+        OBJ     nm_door,     ok_door,     hint_door,     KEY_FLAG,                                DOOR_OPEN_FLAG,  TYPE_DOOR,   0
         OBJ     nm_plaque,   ok_plaque,   hint_plaque,   DOOR_OPEN_FLAG,                          CLUE_B_FLAG,     TYPE_NORMAL, 0
         OBJ     nm_lever,    ok_lever,    hint_lever,    DOOR_OPEN_FLAG,                          GRATE_OPEN_FLAG, TYPE_NORMAL, 0
         OBJ     nm_vault,    ok_vault,    hint_vault,    GRATE_OPEN_FLAG | CLUE_A_FLAG | CLUE_B_FLAG, TOKEN_FLAG, TYPE_LOCK,   0

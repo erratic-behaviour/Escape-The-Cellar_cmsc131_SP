@@ -35,10 +35,12 @@ death_gate      db "You pulled at the exit gate with no token. An alarm bell ran
                 db "and the guards arrived before you could run.", 0
 death_code      db "You entered the wrong code. The vault panel hissed, and the", 10
                 db "trap inside was released.", 0
+death_feel      db "You felt your way along the corridor wall. Your foot came down", 10
+                db "on nothing, and you fell into a pit nobody had told you about.", 0
 death_unknown   db "Something in the cellar killed you.", 0
 
 ; Indexed by reason - 1, so reason r is at death_texts + (r - 1) * 4
-death_texts     dd death_dark, death_gate, death_code
+death_texts     dd death_dark, death_gate, death_code, death_feel
 DEATH_TEXT_COUNT equ ($ - death_texts) / 4
 
 dead_footer     db "Everything you found is lost. You wake up in the cellar again.", 0
@@ -72,7 +74,7 @@ show_intro:
 ;   Prints the death screen: [DEAD], a title with a blank line
 ;   above and below it, what killed the player, and a line
 ;   saying progress is lost.
-;   Args: [ebp+8] = reason, DEATH_DARK..DEATH_CODE (dword).
+;   Args: [ebp+8] = reason, DEATH_DARK..DEATH_FEEL (dword).
 ;         Any other value prints a generic death text.
 ;   Returns: nothing
 ;   Preserves: all registers (EFLAGS may change)

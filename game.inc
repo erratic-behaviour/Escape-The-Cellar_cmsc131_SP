@@ -41,7 +41,7 @@ GAP_LINES        equ 3
 OBJ_BED            equ 0   ; finds the lamp
 OBJ_WALL_MARKINGS  equ 1   ; clue A (needs LAMP)
 OBJ_LOOSE_STONE    equ 2   ; rusty key (needs LAMP, DANGER)
-OBJ_CELL_DOOR      equ 3   ; needs KEY
+OBJ_CELL_DOOR      equ 3   ; needs KEY, then the dark corridor (type 3)
 OBJ_WALL_PLAQUE    equ 4   ; clue B (needs DOOR_OPEN)
 OBJ_LEVER          equ 5   ; opens vault grate (needs DOOR_OPEN)
 OBJ_VAULT_PANEL    equ 6   ; combination lock (special type 1)
@@ -56,7 +56,7 @@ OBJ_OK           equ 4     ; dd  pointer to success text
 OBJ_HINT         equ 8     ; dd  pointer to hint text
 OBJ_REQ          equ 12    ; db  flags required before it works
 OBJ_GRANT        equ 13    ; db  flags granted when it works
-OBJ_TYPE         equ 14    ; db  0 normal, 1 combo lock, 2 exit
+OBJ_TYPE         equ 14    ; db  0 normal, 1 combo lock, 2 exit, 3 door
 OBJ_DANGER       equ 15    ; db  1 = fatal if used too early
 REC_SIZE         equ 16
 REC_SHIFT        equ 4     ; shl by 4 = * 16
@@ -64,6 +64,7 @@ REC_SHIFT        equ 4     ; shl by 4 = * 16
 TYPE_NORMAL      equ 0
 TYPE_LOCK        equ 1
 TYPE_EXIT        equ 2
+TYPE_DOOR        equ 3     ; asks what to do in the dark corridor
 
 OUT_OK           equ 0
 OUT_HINT         equ 1
@@ -73,13 +74,15 @@ OUT_WIN          equ 3
 DEATH_DARK       equ 1
 DEATH_GATE       equ 2
 DEATH_CODE       equ 3
+DEATH_FEEL       equ 4     ; felt around the dark corridor
 
 ; Combination-lock clues used by both the story text and the code check.
-; The vault code is CLUE_A_VALUE xor CLUE_B_VALUE, keyed in binary
-; on a panel with CODE_SLOTS slots.
+; The vault code is (CLUE_A_VALUE shl COMBO_SHIFT) xor CLUE_B_VALUE,
+; keyed in binary on a panel with CODE_SLOTS slots.
 %define CLUE_A_VALUE 5
 %define CLUE_B_VALUE 3
-%define CODE_SLOTS   4
-%if (CLUE_A_VALUE ^ CLUE_B_VALUE) >= (1 << CODE_SLOTS)
+%define COMBO_SHIFT  2
+%define CODE_SLOTS   5
+%if ((CLUE_A_VALUE << COMBO_SHIFT) ^ CLUE_B_VALUE) >= (1 << CODE_SLOTS)
   %error "the vault code must fit in CODE_SLOTS binary digits"
 %endif

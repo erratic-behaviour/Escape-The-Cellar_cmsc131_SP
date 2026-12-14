@@ -2,33 +2,40 @@
 [HINT] Vault panel
 [HINT] Vault panel
 [CODE] The panel has only two buttons. One looks like a 1, the other like a 0.
-It seems to have 4 slots.
+It seems to have 5 slots. (Type B to step back.)
 abc
 
 
 
-[HINT] Only the 1 and 0 buttons work, and there are only 4 slots.
+[HINT] Only the 1 and 0 buttons work, and there are only 5 slots.
 [CODE] The panel has only two buttons. One looks like a 1, the other like a 0.
-It seems to have 4 slots.
-0110
+It seems to have 5 slots. (Type B to step back.)
+10111
 
 
 
 [OK] Vault panel
 [HINT] Again Vault panel
 [CODE] The panel has only two buttons. One looks like a 1, the other like a 0.
-It seems to have 4 slots.
+It seems to have 5 slots. (Type B to step back.)
 1012
 
 
 
-[HINT] Only the 1 and 0 buttons work, and there are only 4 slots.
+[HINT] Only the 1 and 0 buttons work, and there are only 5 slots.
 [CODE] The panel has only two buttons. One looks like a 1, the other like a 0.
-It seems to have 4 slots.
-0101
+It seems to have 5 slots. (Type B to step back.)
+10101
 
 
 
 [CODE] The panel has only two buttons. One looks like a 1, the other like a 0.
-It seems to have 4 slots.
+It seems to have 5 slots. (Type B to step back.)
+b
+
+
+
+[HINT] You step back from the panel. It will still be here.
+[CODE] The panel has only two buttons. One looks like a 1, the other like a 0.
+It seems to have 5 slots. (Type B to step back.)
 [HINT] No vault code was entered.

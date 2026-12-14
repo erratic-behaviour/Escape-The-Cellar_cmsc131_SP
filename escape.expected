@@ -373,6 +373,16 @@ Inventory: Oil lamp, Rusty key
 
 [OK] The rusty key turns with a screech. The cell door
 swings open onto a narrow corridor.
+[DARK] It's dark in here.
+1. Use the oil lamp
+2. Feel around the area
+3. Go back to the cell
+> 1
+
+
+
+[OK] You hold up the oil lamp. Its light finds a brass plaque,
+a lever, a vault panel and, at the far end, the exit gate.
 ==========
 Place: Corridor | Deaths: 2
 Inventory: Oil lamp, Rusty key
@@ -395,7 +405,7 @@ Inventory: Oil lamp, Rusty key
 
 
 [OK] A brass plaque in the corridor reads: THE SECOND NUMBER
-IS 3. XOR IT WITH THE FIRST.
+IS 3. XOR IT WITH THE FIRST, ONCE IT HAS MOVED.
 ==========
 Place: Corridor | Deaths: 2
 Inventory: Oil lamp, Rusty key
@@ -464,7 +474,8 @@ Inventory: Oil lamp, Rusty key
 
 
 [OK] In the lamplight you read deep scratches in the wall:
-the number 5, cut over and over. Someone wanted it remembered.
+a 5 with what seems to be 2 arrows above it, pointing left.
+Each arrow is half as long as the 5. So, move it by 2 to the left?
 ==========
 Place: Vault | Deaths: 2
 Inventory: Oil lamp, Rusty key
@@ -487,8 +498,8 @@ Inventory: Oil lamp, Rusty key
 
 
 [CODE] The panel has only two buttons. One looks like a 1, the other like a 0.
-It seems to have 4 slots.
-0101
+It seems to have 5 slots. (Type B to step back.)
+10101
 
 
 
@@ -592,7 +603,8 @@ Inventory: Oil lamp
 
 
 [OK] In the lamplight you read deep scratches in the wall:
-the number 5, cut over and over. Someone wanted it remembered.
+a 5 with what seems to be 2 arrows above it, pointing left.
+Each arrow is half as long as the 5. So, move it by 2 to the left?
 ==========
 Place: Cellar | Deaths: 3
 Inventory: Oil lamp
@@ -639,6 +651,16 @@ Inventory: Oil lamp, Rusty key
 
 [OK] The rusty key turns with a screech. The cell door
 swings open onto a narrow corridor.
+[DARK] It's dark in here.
+1. Use the oil lamp
+2. Feel around the area
+3. Go back to the cell
+> 1
+
+
+
+[OK] You hold up the oil lamp. Its light finds a brass plaque,
+a lever, a vault panel and, at the far end, the exit gate.
 ==========
 Place: Corridor | Deaths: 3
 Inventory: Oil lamp, Rusty key
@@ -661,7 +683,7 @@ Inventory: Oil lamp, Rusty key
 
 
 [OK] A brass plaque in the corridor reads: THE SECOND NUMBER
-IS 3. XOR IT WITH THE FIRST.
+IS 3. XOR IT WITH THE FIRST, ONCE IT HAS MOVED.
 ==========
 Place: Corridor | Deaths: 3
 Inventory: Oil lamp, Rusty key
@@ -707,8 +729,8 @@ Inventory: Oil lamp, Rusty key
 
 
 [CODE] The panel has only two buttons. One looks like a 1, the other like a 0.
-It seems to have 4 slots.
-0110
+It seems to have 5 slots. (Type B to step back.)
+10111
 
 
 

@@ -16,12 +16,13 @@ import sys
 
 LAMP, CLUE_A, KEY, DOOR_OPEN = 0x01, 0x02, 0x04, 0x08
 CLUE_B, GRATE_OPEN, TOKEN = 0x10, 0x20, 0x40
-NORMAL, LOCK, EXIT = 0, 1, 2
+NORMAL, LOCK, EXIT, DOOR = 0, 1, 2, 3
 CLUE_A_VALUE = 5
 CLUE_B_VALUE = 3
-CODE = CLUE_A_VALUE ^ CLUE_B_VALUE   # keyed in binary on a 4-slot panel
+COMBO_SHIFT = 2
+CODE = (CLUE_A_VALUE << COMBO_SHIFT) ^ CLUE_B_VALUE   # keyed in binary on a 5-slot panel
 CODE_PROMPT = "[CODE] The panel has only two buttons. One looks like a 1, the other like a 0."
-BAD_CODE = "[HINT] Only the 1 and 0 buttons work, and there are only 4 slots."
+BAD_CODE = "[HINT] Only the 1 and 0 buttons work, and there are only 5 slots."
 
 # menu number -> (req, grant, type, danger, ok line, hint line)
 TABLE = {
@@ -34,7 +35,7 @@ TABLE = {
     3: (LAMP, KEY, NORMAL, 1,
         "[OK] You work the stone free. The lamp shows an iron trap",
         "[HINT] One stone sticks out of the wall. The gap behind it"),
-    4: (KEY, DOOR_OPEN, NORMAL, 0,
+    4: (KEY, DOOR_OPEN, DOOR, 0,
         "[OK] The rusty key turns with a screech. The cell door",
         "[HINT] The cell door is locked. Its keyhole is as rusty"),
     5: (DOOR_OPEN, CLUE_B, NORMAL, 0,
@@ -64,24 +65,39 @@ REPEAT = {
 }
 
 
-def read():
-    """Next line as an int, None if not an int; exit 0 at end of input."""
+def read_token(at_eof=()):
+    """Next line, stripped; at end of input print at_eof (what the game
+    prints on its way back to the main menu, where it stops) and exit 0."""
     line = sys.stdin.readline()
     if not line:
+        for text in at_eof:
+            print(text)
         sys.exit(0)
+    return line.strip()
+
+
+def read(at_eof=()):
+    """Next line as an int, None if not an int."""
     try:
-        return int(line.strip())
+        return int(read_token(at_eof))
     except ValueError:
         return None
 
 
 def read_code():
-    """Prompt until a 1-4 digit binary code is typed; return its value."""
+    """Prompt until a 1-5 digit binary code is typed; return its value,
+    or None when the player types B (a token starting with b) to step back."""
     while True:
         print(CODE_PROMPT)
-        typed = read()
+        token = read_token(("[HINT] No vault code was entered.", "[ACTIONS]"))
+        try:
+            typed = int(token)
+        except ValueError:
+            typed = None
+            if token[:1] in ("b", "B"):
+                return None
         # like binary_code in puzzle.asm: the token as a number, digits 0/1
-        if typed is not None and 0 <= typed <= 1111 and set(str(typed)) <= set("01"):
+        if typed is not None and 0 <= typed <= 11111 and set(str(typed)) <= set("01"):
             return int(str(typed), 2)
         print(BAD_CODE)
 
@@ -108,10 +124,30 @@ while True:
         print(REPEAT[choice])
     elif flags & req == req:
         if kind == LOCK:
-            if read_code() != CODE:
+            code = read_code()
+            if code is None:
+                print("[HINT] You step back from the panel. It will still be here.")
+                continue
+            if code != CODE:
                 die()
                 continue
         print(ok)
+        if kind == DOOR:
+            # the dark corridor: 1 lamp (opens the door), 2 feel (dies), 3 back
+            print("[DARK] It's dark in here.")
+            sub = read(("[ACTIONS]",))
+            while sub not in (1, 2, 3):
+                print("[BAD]")
+                print("[DARK] It's dark in here.")
+                sub = read(("[ACTIONS]",))
+            if sub == 1:
+                print("[OK] You hold up the oil lamp. Its light finds a brass plaque,")
+                flags |= grant
+            elif sub == 2:
+                die()
+            else:
+                print("[HINT] You step back into the cell and pull the door shut.")
+            continue
         if kind == EXIT:
             print(f"[WIN] deaths={deaths}")
             sys.exit(0)

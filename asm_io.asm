@@ -143,7 +143,8 @@ read_int:
 	ret
 
 ; Game input: consume one entire decimal token. EDX is 1 on success,
-; 0 for malformed/out-of-range input, or -1 at EOF. EAX holds the value.
+; 0 for malformed/out-of-range input, or -1 at EOF. EAX holds the value,
+; or the token's first character when EDX is 0 (so a caller can take letters).
 ; Preserve EBX/ESI/EDI/EBP. Echo redirected tokens on their own line.
 read_int_checked:
         enter   12, 0
@@ -208,7 +209,7 @@ read_int_checked:
         call    print_nl
 .value:
         xor     edx, edx
-        xor     eax, eax
+        movzx   eax, byte [ebp-4]       ; first character, for a non-number
         cmp     esi, 1
         jne     .done
         cmp     dword [ebp-12], 0
