@@ -15,7 +15,7 @@
 ;   +12     db    OBJ_REQ     flags needed before the object works
 ;   +13     db    OBJ_GRANT   flags granted when it works
 ;   +14     db    OBJ_TYPE    0 normal, 1 combination lock, 2 exit
-;   +15     db    OBJ_DANGER  1 = using it too early kills
+;   +15     db    OBJ_DANGER  1 = using it too early asks (hint text), then can kill
 ; ============================================================
 
 %include "asm_io.inc"
@@ -29,6 +29,7 @@
 ; ---- CONTRACT A: combination lock clues --------------------
 %defstr CLUE_A_TEXT CLUE_A_VALUE
 %defstr CLUE_B_TEXT CLUE_B_VALUE
+%defstr SHIFT_TEXT  COMBO_SHIFT
 
 segment .data
         global  object_table, object_table_end
@@ -42,7 +43,8 @@ hint_bed        db "[HINT] Only damp straw is left. Look around the cellar.", 0
 ; ---- 2. Wall markings (shows clue A) -----------------------
 nm_markings     db "Read the wall markings", 0
 ok_markings     db "[OK] In the lamplight you read deep scratches in the wall:", 10
-                db "the number ", CLUE_A_TEXT, ", cut over and over. Someone wanted it remembered.", 0
+                db "a ", CLUE_A_TEXT, " with what seems to be ", SHIFT_TEXT, " arrows above it, pointing left.", 10
+                db "Each arrow is half as long as the ", CLUE_A_TEXT, ". So, move it by ", SHIFT_TEXT, " to the left?", 0
 hint_markings   db "[HINT] Your fingers find scratches in the stone, but it is", 10
                 db "too dark to read them. You need some light.", 0
 
@@ -50,8 +52,8 @@ hint_markings   db "[HINT] Your fingers find scratches in the stone, but it is",
 nm_stone        db "Pry at the loose stone", 0
 ok_stone        db "[OK] You work the stone free. The lamp shows an iron trap", 10
                 db "in the gap, and behind it a rusty key. You lift the key out.", 0
-hint_stone      db "[HINT] One stone sticks out of the wall. The gap behind it", 10
-                db "is pitch black, and reaching in blind would be a mistake.", 0
+hint_stone      db "[HINT] Am I really going to put my hand inside a dark hole??!", 10
+                db "What if there's a flesh-eating thingamajig in there??", 0
 
 ; ---- 4. Cell door ------------------------------------------
 nm_door         db "Try the cell door", 0
@@ -63,10 +65,10 @@ hint_door       db "[HINT] The cell door is locked. Its keyhole is as rusty", 10
 ; ---- 5. Wall plaque (shows clue B and the rule) ------------
 nm_plaque       db "Read the wall plaque", 0
 ok_plaque       db "[OK] A brass plaque in the corridor reads: THE SECOND NUMBER", 10
-                db "IS ", CLUE_B_TEXT, ". SHIFT THE FIRST NUMBER LEFT BY TWO, THEN XOR IT", 10
-                db "WITH THE SECOND.", 0
+                db "IS ", CLUE_B_TEXT, ". XOR IT WITH THE FIRST, ONCE IT HAS MOVED.", 0
 hint_plaque     db "[HINT] Through the bars you can see a plaque on the corridor", 10
-                db "wall, but it is out of reach.", 0
+                db "wall. If only you could get past this cell door to take a", 10
+                db "better look at the plaque.", 0
 
 ; ---- 6. Lever ----------------------------------------------
 nm_lever        db "Pull the lever", 0
@@ -86,8 +88,8 @@ hint_vault      db "[HINT] You cannot work the vault yet. The grate must be up,"
 nm_gate         db "Open the exit gate", 0
 ok_gate         db "[OK] The token drops into the slot by the gate, and a bolt", 10
                 db "slides back somewhere in the stone.", 0
-hint_gate       db "[HINT] The exit gate has an empty slot the size of a coin.", 10
-                db "Forcing the gate without it would raise the alarm.", 0
+hint_gate       db "[HINT] The exit gate has an empty slot the size of a coin. Am I", 10
+                db "really going to rattle a locked gate right under the guards' noses??", 0
 
 ; ---- the table (row order = menu numbers 1..8) -------------
 ;               name         ok           hint           req                         grant       type         danger
@@ -96,7 +98,7 @@ object_table:
         OBJ     nm_bed,      ok_bed,      hint_bed,      0,                                       LAMP_FLAG,       TYPE_NORMAL, 0
         OBJ     nm_markings, ok_markings, hint_markings, LAMP_FLAG,                               CLUE_A_FLAG,     TYPE_NORMAL, 0
         OBJ     nm_stone,    ok_stone,    hint_stone,    LAMP_FLAG,                               KEY_FLAG,        TYPE_NORMAL, 1
-        OBJ     nm_door,     ok_door,     hint_door,     KEY_FLAG,                                DOOR_OPEN_FLAG,  TYPE_NORMAL, 0
+        OBJ     nm_door,     ok_door,     hint_door,     KEY_FLAG,                                DOOR_OPEN_FLAG,  TYPE_DOOR,   0
         OBJ     nm_plaque,   ok_plaque,   hint_plaque,   DOOR_OPEN_FLAG,                          CLUE_B_FLAG,     TYPE_NORMAL, 0
         OBJ     nm_lever,    ok_lever,    hint_lever,    DOOR_OPEN_FLAG,                          GRATE_OPEN_FLAG, TYPE_NORMAL, 0
         OBJ     nm_vault,    ok_vault,    hint_vault,    GRATE_OPEN_FLAG | CLUE_A_FLAG | CLUE_B_FLAG, TOKEN_FLAG, TYPE_LOCK,   0
@@ -106,4 +108,27 @@ object_table_end:
 ; The build fails if a row is added, dropped or the wrong size.
 %if (object_table_end - object_table) != OBJ_COUNT * REC_SIZE
   %error "object_table must be OBJ_COUNT records of REC_SIZE bytes"
+%endif
+
+; ---- repeat lines ------------------------------------------
+; use_object prints one of these instead of doing an object
+; again once it has granted everything it grants. One line each,
+; so the [HINT] marker line is the whole text.
+again_bed       db "[HINT] You've already searched the straw bed. Are you okay?", 0
+again_markings  db "[HINT] Still ", CLUE_A_TEXT, ". The scratches haven't changed since you last looked.", 0
+again_stone     db "[HINT] The gap behind the stone is empty now. Keep your hand out of it.", 0
+again_door      db "[HINT] The cell door is already open. You walk through it twice for fun.", 0
+again_plaque    db "[HINT] The plaque says what it said before. Brass rarely changes its mind.", 0
+again_lever     db "[HINT] The lever is already down. You tug it anyway. It is very down.", 0
+again_vault     db "[HINT] The vault is empty. You already took the token. Check your pockets.", 0
+
+; Same row order as object_table. The gate grants nothing and
+; ends the game, so it can never repeat.
+        global  repeat_texts
+        align   4
+repeat_texts:
+        dd      again_bed, again_markings, again_stone, again_door
+        dd      again_plaque, again_lever, again_vault, 0
+%if ($ - repeat_texts) != OBJ_COUNT * 4
+  %error "repeat_texts must have OBJ_COUNT entries"
 %endif

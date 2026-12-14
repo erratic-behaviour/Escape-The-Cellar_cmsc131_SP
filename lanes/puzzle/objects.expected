@@ -4,6 +4,8 @@
 [OK] Cell door
 [OK] Wall plaque
 [OK] Lever
+[HINT] Again Bed
+[HINT] Again Loose stone
 [OK] Exit gate
 [OK] Bed
 [OK] Loose stone
@@ -12,6 +14,44 @@
 [HINT] Cell door
 [HINT] Wall plaque
 [HINT] Lever
+[HINT] Loose stone
+1. Do it anyway
+2. Back off
+> 1
+
+
+
+[HINT] Exit gate
+1. Do it anyway
+2. Back off
+> 1
+
+
+
+[HINT] Loose stone
+1. Do it anyway
+2. Back off
+> 9
+
+
+
+[BAD]
+Invalid choice. Pick 1 to 2.
+1. Do it anyway
+2. Back off
+> 2
+
+
+
+[HINT] You back off. Better safe than sorry.
+[HINT] Exit gate
+1. Do it anyway
+2. Back off
+> 2
+
+
+
+[HINT] You back off. Better safe than sorry.
 [HINT] Wall markings
 [HINT] Cell door
 [HINT] Wall plaque

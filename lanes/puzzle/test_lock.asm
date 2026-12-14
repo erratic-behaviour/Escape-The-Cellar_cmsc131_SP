@@ -14,7 +14,8 @@
 
 segment .text
 _asm_main:
-        expect_code 23, 1
+        expect_code 23, 1               ; (5 shl 2) xor 3
+        expect_code 6, 0                ; 5 xor 3 without the shift
         expect_code 22, 0
         expect_code 0, 0
         expect_code 5, 0
@@ -30,7 +31,7 @@ _asm_main:
         expect  byte [flags], 0x72
         expect  dword [die_reason], 0
 
-        expect_object OBJ_VAULT_PANEL, OUT_OK   ; leave the next input unread
+        expect_object OBJ_VAULT_PANEL, OUT_HINT ; repeat: no code prompt, next input unread
         expect  byte [flags], 0x72
         expect  dword [die_reason], 0
 
@@ -40,6 +41,10 @@ _asm_main:
         expect  dword [die_reason], 3
 
         mov     dword [die_reason], 0
+        expect_object OBJ_VAULT_PANEL, OUT_HINT ; B steps back without a code
+        expect  byte [flags], 0x32
+        expect  dword [die_reason], 0
+
         expect_object OBJ_VAULT_PANEL, OUT_HINT ; end of input at the prompt
         expect  byte [flags], 0x32
         expect  dword [die_reason], 0

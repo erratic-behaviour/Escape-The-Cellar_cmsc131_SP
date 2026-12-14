@@ -30,7 +30,7 @@ For the SUBMISSION demo. My part is about 2 minutes. Each member presents what t
 
 **Say:**
 - The clue numbers aren't typed into the text. `%defstr CLUE_A_TEXT CLUE_A_VALUE` turns the value 5 from `game.inc` into the string `"5"`, so the text and `check_code` can never disagree.
-- The plaque gives the rule in plain words: shift the first number left by two, then XOR with the second. 5 shl 2 = 20 (10100), and 20 xor 3 = 23 (10111).
+- The markings draw the shift: a 5 with 2 left arrows (`%defstr SHIFT_TEXT COMBO_SHIFT`). The plaque gives the XOR in plain words. 5 shl 2 = 20 (10100), 20 xor 3 = 23 (10111), and the panel only has 1 and 0 buttons with 5 slots, so the player keys 10111.
 
 ## 3. The screens (`screens.asm`)
 
@@ -53,5 +53,5 @@ make test-content
 
 - **Why 16 bytes, when the data only needs 15?** 3 dwords + 4 bytes is 16 exactly, so the DANGER byte also pads the record to a power of two. That's what lets the engine use `shl 4` instead of `imul`.
 - **Why `align 4` before the table?** The pointers are dwords, so aligning keeps every `dd` on a 4-byte boundary.
-- **What if the clue values change?** Change `CLUE_A_VALUE` / `CLUE_B_VALUE` in `game.inc`. The texts (via `%defstr`) and `check_code` both follow, and the walkthrough math is the only thing to update by hand.
-- **How do the deaths work?** The stone and the gate have DANGER = 1, so using them without their REQ flags calls `die`. The wrong vault code is the third death. All three end in `show_death`, then the restart clears the state block.
+- **What if the clue values change?** Change `CLUE_A_VALUE` / `CLUE_B_VALUE` / `COMBO_SHIFT` in `game.inc`. The texts (via `%defstr`) and `check_code` both follow, and the walkthrough math is the only thing to update by hand.
+- **How do the deaths work?** The stone and the gate have DANGER = 1, so using them without their REQ flags shows their hint text as the character's doubt and asks "Do it anyway" or "Back off". Doing it anyway calls `die`. The wrong vault code is the third death, and feeling around the dark corridor (choice 2 in the door's `[DARK]` menu) is the fourth. All four end in `show_death`, then the restart clears the state block.
