@@ -54,4 +54,4 @@ make test-content
 - **Why 16 bytes, when the data only needs 15?** 3 dwords + 4 bytes is 16 exactly, so the DANGER byte also pads the record to a power of two. That's what lets the engine use `shl 4` instead of `imul`.
 - **Why `align 4` before the table?** The pointers are dwords, so aligning keeps every `dd` on a 4-byte boundary.
 - **What if the clue values change?** Change `CLUE_A_VALUE` / `CLUE_B_VALUE` / `COMBO_SHIFT` in `game.inc`. The texts (via `%defstr`) and `check_code` both follow, and the walkthrough math is the only thing to update by hand.
-- **How do the deaths work?** The stone and the gate have DANGER = 1, so using them without their REQ flags calls `die`. The wrong vault code is the third death. All three end in `show_death`, then the restart clears the state block.
+- **How do the deaths work?** The stone and the gate have DANGER = 1, so using them without their REQ flags calls `die`. The wrong vault code is the third death, and feeling around the dark corridor (choice 2 in the door's `[DARK]` menu) is the fourth. All four end in `show_death`, then the restart clears the state block.

@@ -1,6 +1,6 @@
 # Escape the Cellar: walkthrough
 
-This guide gives the winning order, the three ways to die, and how to work out the vault code. Menu numbers and clue values come from CONTRACT A.
+This guide gives the winning order, the four ways to die, and how to work out the vault code. Menu numbers and clue values come from CONTRACT A.
 
 ## Winning order
 

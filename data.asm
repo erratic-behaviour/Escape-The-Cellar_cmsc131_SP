@@ -68,7 +68,7 @@ ok_plaque       db "[OK] A brass plaque in the corridor reads: THE SECOND NUMBER
                 db "IS ", CLUE_B_TEXT, ". XOR IT WITH THE FIRST, ONCE IT HAS MOVED.", 0
 hint_plaque     db "[HINT] Through the bars you can see a plaque on the corridor", 10
                 db "wall. If only you could get past this cell door to take a", 10
-                db "better look at the markings.", 0
+                db "better look at the plaque.", 0
 
 ; ---- 6. Lever ----------------------------------------------
 nm_lever        db "Pull the lever", 0
